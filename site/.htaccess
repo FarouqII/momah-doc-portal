@@ -1,0 +1,7 @@
+# Only used by Apache. Safe to delete on nginx / IIS.
+AddType text/javascript .mjs
+AddType text/plain .ftl .properties
+AddType application/octet-stream .bcmap
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/javascript application/json
+</IfModule>

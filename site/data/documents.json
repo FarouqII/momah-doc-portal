@@ -1,0 +1,199 @@
+{
+  "documents": [
+    {
+      "id": "boq-01-standard-method-of-measurement-and-bills-of-quantities-rev004",
+      "section": "manuals",
+      "title": {
+        "en": "BOQ 01 Standard Method of Measurement and Bills of Quantities REV004",
+        "ar": ""
+      },
+      "description": {
+        "en": "",
+        "ar": ""
+      },
+      "pdf": "documents/manuals/BOQ-01_Standard_Method_of_Measurement_and_Bills_of_Quantities_REV004.pdf",
+      "word": "documents/manuals/BOQ-01_Standard_Method_of_Measurement_and_Bills_of_Quantities_REV004.docx"
+    },
+    {
+      "id": "cm-01-construction-commissioning-and-handover-manual-developed-rev001",
+      "section": "manuals",
+      "title": {
+        "en": "CM 01 Construction Commissioning and Handover Manual Developed REV001",
+        "ar": ""
+      },
+      "description": {
+        "en": "",
+        "ar": ""
+      },
+      "pdf": "documents/manuals/CM-01_Construction_Commissioning_and_Handover_Manual_Developed_REV001.pdf",
+      "word": "documents/manuals/CM-01_Construction_Commissioning_and_Handover_Manual_Developed_REV001.docx"
+    },
+    {
+      "id": "cs-01-construction-specifications-developed-rev004",
+      "section": "manuals",
+      "title": {
+        "en": "CS 01 Construction Specifications Developed REV004",
+        "ar": ""
+      },
+      "description": {
+        "en": "",
+        "ar": ""
+      },
+      "pdf": "documents/manuals/CS-01_Construction_Specifications_Developed_REV004.pdf",
+      "word": "documents/manuals/CS-01_Construction_Specifications_Developed_REV004.docx"
+    },
+    {
+      "id": "dm-01-flood-protection-and-hydraulic-structures-design-manual-rev1",
+      "section": "manuals",
+      "title": {
+        "en": "DM 01 Flood Protection and Hydraulic Structures Design Manual REV1",
+        "ar": ""
+      },
+      "description": {
+        "en": "",
+        "ar": ""
+      },
+      "pdf": "documents/manuals/DM-01_Flood_Protection_and_Hydraulic_Structures_Design_Manual_REV1.pdf",
+      "word": "documents/manuals/DM-01_Flood_Protection_and_Hydraulic_Structures_Design_Manual_REV1.docx"
+    },
+    {
+      "id": "dm-02-stormwater-drainage-and-storage-systems-design-manual-2026-12-05",
+      "section": "manuals",
+      "title": {
+        "en": "DM 02 Stormwater Drainage and Storage Systems Design Manual 2026 12 05",
+        "ar": ""
+      },
+      "description": {
+        "en": "",
+        "ar": ""
+      },
+      "pdf": "documents/manuals/DM-02 Stormwater Drainage and Storage Systems Design Manual_2026-12-05.pdf",
+      "word": "documents/manuals/DM-02 Stormwater Drainage and Storage Systems Design Manual_2026-12-05.docx"
+    },
+    {
+      "id": "dm-03-groundwater-management-and-subsurface-drainage-design-manual-r004-3",
+      "section": "manuals",
+      "title": {
+        "en": "DM 03 Groundwater Management and Subsurface Drainage Design Manual R004(3)",
+        "ar": ""
+      },
+      "description": {
+        "en": "",
+        "ar": ""
+      },
+      "pdf": "documents/manuals/DM-03_Groundwater_Management_and_Subsurface_Drainage_Design_Manual_R004(3).pdf",
+      "word": "documents/manuals/DM-03_Groundwater_Management_and_Subsurface_Drainage_Design_Manual_R004(3).docx"
+    },
+    {
+      "id": "dm-04-sustainable-decentralized-and-nature-based-2026-12-02",
+      "section": "manuals",
+      "title": {
+        "en": "DM 04 Sustainable Decentralized and Nature Based 2026 12 02",
+        "ar": ""
+      },
+      "description": {
+        "en": "",
+        "ar": ""
+      },
+      "word": "documents/manuals/DM-04_Sustainable_Decentralized_and_Nature-Based_2026-12-02.docx"
+    },
+    {
+      "id": "ds-01-digital-engineering-gis-and-data-standard-2026-11-06",
+      "section": "manuals",
+      "title": {
+        "en": "DS 01 Digital Engineering GIS and Data Standard 2026 11 06",
+        "ar": ""
+      },
+      "description": {
+        "en": "This document serves as the comprehensive digital engineering, geographic information system, and data standard (DS-01) supporting the National Stormwater Drainage and Flood Risk Mitigation Guidelines project for the Ministry of Municipalities and Housing in the Kingdom of Saudi Arabia. It establishes mandatory requirements, governance structures, and technical protocols for specifying, acquiring, validating, exchanging, and maintaining flood and stormwater information across project lifecycles. By enforcing consistent spatial reference frames, schema populations, quality assurance procedures, and risk-based decision frameworks, the standard ensures that all digital deliverables, hydrometric models, asset information models, and spatial datasets are fully controlled, interoperable, and fit for purpose.",
+        "ar": "تُعد هذه الوثيقة المعيار الشامل للهندسة الرقمية، ونظم المعلومات الجغرافية، والبيانات (DS-01)، الذي يدعم مشروع \"المبادئ التوجيهية الوطنية لتصريف مياه الأمطار والحد من مخاطر الفيضانات\" التابع لوزارة البلديات والإسكان في المملكة العربية السعودية. ويحدد هذا المعيار المتطلبات الإلزامية، وهياكل الحوكمة، والبروتوكولات الفنية اللازمة لتحديد بيانات الفيضانات ومياه الأمطار، والحصول عليها، والتحقق من صحتها، وتبادلها، وصيانتها طوال دورة حياة المشروع. ومن خلال فرض أطر مرجعية مكانية موحدة، وهياكل بيانات محددة، وإجراءات لضمان الجودة، وأطر عمل لاتخاذ القرارات القائمة على تقييم المخاطر؛ يضمن هذا المعيار أن تكون جميع المخرجات الرقمية، والنماذج الهيدرومترية، ونماذج معلومات الأصول، ومجموعات البيانات المكانية خاضعة للتحكم الكامل، وقابلة للتشغيل البيني، ومناسبة تماماً للغرض المخصص لها."
+      },
+      "pdf": "documents/manuals/DS-01 Digital Engineering GIS and Data Standard 2026-11-06.pdf",
+      "word": "documents/manuals/DS-01 Digital Engineering GIS and Data Standard 2026-11-06.docx",
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "fw-01-national-flood-risk-management-framework-2026-11-09",
+      "section": "manuals",
+      "title": {
+        "en": "FW 01 National Flood Risk Management Framework 2026 11 09",
+        "ar": ""
+      },
+      "description": {
+        "en": "",
+        "ar": ""
+      },
+      "pdf": "documents/manuals/FW-01 National Flood Risk Management Framework_2026-11-09.pdf",
+      "word": "documents/manuals/FW-01 National Flood Risk Management Framework_2026-11-09.docx"
+    },
+    {
+      "id": "gl-01-planning-risk-assessment-and-climate-resilience-guideline-2026-11-15",
+      "section": "manuals",
+      "title": {
+        "en": "GL 01 Planning Risk Assessment and Climate Resilience Guideline 2026 11 15",
+        "ar": ""
+      },
+      "description": {
+        "en": "",
+        "ar": ""
+      },
+      "pdf": "documents/manuals/GL-01 Planning Risk Assessment and Climate Resilience Guideline_2026-11-15.pdf",
+      "word": "documents/manuals/GL-01 Planning Risk Assessment and Climate Resilience Guideline_2026-11-15.docx"
+    },
+    {
+      "id": "gl-02-hydrological-and-hydraulic-studies-guideline-developed-rev001",
+      "section": "manuals",
+      "title": {
+        "en": "GL 02 Hydrological and Hydraulic Studies Guideline Developed REV001",
+        "ar": ""
+      },
+      "description": {
+        "en": "",
+        "ar": ""
+      },
+      "pdf": "documents/manuals/GL-02_Hydrological_and_Hydraulic_Studies_Guideline_Developed_REV001.pdf"
+    },
+    {
+      "id": "gl-03-monitoring-forecasting-and-early-warning-guideline-2026-11-15",
+      "section": "manuals",
+      "title": {
+        "en": "GL 03 Monitoring Forecasting and Early Warning Guideline 2026 11 15",
+        "ar": ""
+      },
+      "description": {
+        "en": "",
+        "ar": ""
+      },
+      "pdf": "documents/manuals/GL-03 Monitoring Forecasting and Early Warning Guideline_2026-11-15.pdf",
+      "word": "documents/manuals/GL-03 Monitoring Forecasting and Early Warning Guideline_2026-11-15.docx"
+    },
+    {
+      "id": "om-01-operation-maintenance-and-performance-management-manual-rev001",
+      "section": "manuals",
+      "title": {
+        "en": "OM 01 Operation, Maintenance and Performance Management Manual REV001",
+        "ar": ""
+      },
+      "description": {
+        "en": "",
+        "ar": ""
+      },
+      "pdf": "documents/manuals/OM-01 - Operation, Maintenance and Performance Management Manual-REV001.pdf",
+      "word": "documents/manuals/OM-01 - Operation, Maintenance and Performance Management Manual-REV001.docx"
+    },
+    {
+      "id": "pm-01-performance-levels-of-service-and-risk-index-standard-2026-11-10",
+      "section": "manuals",
+      "title": {
+        "en": "PM 01 Performance Levels of Service and Risk Index Standard 2026 11 10",
+        "ar": ""
+      },
+      "description": {
+        "en": "",
+        "ar": ""
+      },
+      "pdf": "documents/manuals/PM-01 Performance Levels of Service and Risk Index Standard_2026-11-10.pdf",
+      "word": "documents/manuals/PM-01 Performance Levels of Service and Risk Index Standard_2026-11-10.docx"
+    }
+  ]
+}

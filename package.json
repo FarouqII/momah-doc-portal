@@ -1,0 +1,23 @@
+{
+  "name": "flood-docs-portal",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Static, self-hostable technical documentation portal (Phase 1a). Dev tooling only - the deployed site needs no Node.",
+  "type": "module",
+  "scripts": {
+    "start": "node server/server.mjs",
+    "admin:password": "node server/server.mjs --set-password",
+    "setup": "bash scripts/fetch-pdfjs.sh",
+    "index": "node scripts/build-search-index.mjs",
+    "serve": "python3 -m http.server 8080 --directory site",
+    "catalog": "node scripts/generate-catalog.mjs",
+    "fonts": "bash scripts/fetch-fonts.sh"
+  },
+  "devDependencies": {
+    "@ibm/plex-sans-arabic": "^1.1.0",
+    "pdfjs-dist": "4.10.38"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

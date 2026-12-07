@@ -1,0 +1,55 @@
+/* Comments section (document page). Uses the site's colour variables. */
+.comments { padding-block: 1.5rem 3rem; }
+.comments h2 { font-size: 1.4rem; }
+.comments .cm-count { color: var(--teal); font-weight: 600; }
+.cm-intro { margin: 0 0 1rem; max-width: 60rem; }
+
+.cm-form {
+  background: var(--white); border: 1px solid var(--border); border-radius: var(--radius);
+  box-shadow: var(--shadow, 0 1px 3px rgba(0, 0, 0, .08)); padding: 1.25rem; margin-bottom: 1.75rem;
+}
+.cm-grid { display: grid; gap: 0 1rem; grid-template-columns: 1fr 1fr; }
+.cm-field { display: grid; gap: .3rem; margin-bottom: 1rem; align-content: start; }
+.cm-field > label { font-weight: 600; color: var(--heading); }
+.cm-opt { font-weight: 400; color: var(--text); }
+.cm-hint { font-size: .88rem; margin: 0; }
+.cm-counter { text-align: end; margin: -.6rem 0 1rem; }
+.cm-form input[type="text"], .cm-form textarea {
+  width: 100%; font: inherit; padding: .6rem .8rem; border: 1px solid #9a9a9a; border-radius: 6px; background: var(--white); color: #222;
+}
+.cm-form textarea { resize: vertical; min-height: 7rem; }
+.cm-form input:focus-visible, .cm-form textarea:focus-visible { outline: 3px solid var(--teal); outline-offset: 1px; }
+.cm-form [aria-invalid="true"] { border-color: #b42318; box-shadow: 0 0 0 2px rgba(180, 35, 24, .18); }
+
+/* honeypot: present for bots, invisible and unreachable for people */
+.cm-hp { position: absolute; inset-inline-start: -10000px; width: 1px; height: 1px; overflow: hidden; }
+
+.cm-privacy { background: var(--tint, #eaf4f4); border-inline-start: 4px solid var(--teal); border-radius: 6px; padding: .7rem .9rem; margin: .25rem 0 1rem; font-size: .93rem; }
+.cm-consent { display: flex; gap: .55rem; align-items: flex-start; margin-bottom: 1rem; font-weight: 500; }
+.cm-consent input { margin-top: .35rem; inline-size: 1.1rem; block-size: 1.1rem; accent-color: var(--teal); flex: none; }
+
+.cm-msg { min-height: 0; margin-bottom: .75rem; }
+.cm-msg.ok, .cm-msg.error { padding: .6rem .9rem; border-radius: 6px; border: 1px solid; font-size: .95rem; }
+.cm-msg.ok { background: #edf6e0; border-color: #bcd98f; color: #2f5d12; }
+.cm-msg.error { background: #fdeaea; border-color: #e9a3a3; color: #7a1c1c; }
+.cm-form .btn[disabled] { opacity: .6; cursor: not-allowed; }
+
+.cm-list { list-style: none; margin: 0 0 1rem; padding: 0; display: grid; gap: .85rem; }
+.cm-item article { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); padding: .9rem 1.1rem; }
+.cm-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: .15rem .75rem; margin-bottom: .35rem; }
+.cm-name { color: var(--heading); }
+.cm-org { color: var(--teal-dark, var(--teal)); font-size: .93rem; }
+.cm-meta time { margin-inline-start: auto; font-size: .85rem; }
+.cm-text { margin: 0; white-space: pre-line; overflow-wrap: anywhere; }
+.cm-chips { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .6rem; }
+.cm-chip { font: inherit; font-size: .83rem; padding: .15rem .65rem; border-radius: 999px; border: 1px solid var(--teal); background: var(--white); color: var(--teal); cursor: pointer; }
+.cm-chip:hover { background: var(--teal); color: #fff; }
+.cm-chip.plain { border-color: var(--border); color: var(--text); cursor: default; }
+.cm-chip.plain:hover { background: var(--white); color: var(--text); }
+.cm-empty { background: var(--white); border: 1px dashed var(--border); border-radius: var(--radius); padding: 1.5rem; text-align: center; margin: 0; }
+
+@media (max-width: 700px) { .cm-grid { grid-template-columns: 1fr; } .cm-meta time { margin-inline-start: 0; flex-basis: 100%; } }
+@media (prefers-reduced-motion: no-preference) {
+  .cm-item { animation: cm-in .35s ease both; }
+  @keyframes cm-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+}

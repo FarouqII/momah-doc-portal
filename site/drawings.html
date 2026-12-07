@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Drawings</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="icon" type="image/png" href="public/favicon-96x96.png" sizes="96x96" />
+  <link rel="icon" type="image/svg+xml" href="public/favicon.svg" />
+  <link rel="shortcut icon" href="public/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="public/apple-touch-icon.png" />
+  <meta name="apple-mobile-web-app-title" content="MOMAH - Document Portal" />
+  <link rel="manifest" href="public/site.webmanifest" />
+</head>
+<body data-page="drawings" data-section="drawings" data-title-key="drawings_title">
+  <a class="skip-link" href="#main" data-i18n="skip"></a>
+  <div id="site-header"></div>
+  <main id="main">
+    <div class="container">
+      <div class="page-head">
+        <h1 data-i18n="drawings_title"></h1>
+        <p data-i18n="drawings_intro"></p>
+      </div>
+      <div class="filter" id="filter-box" hidden>
+        <label for="doc-filter" data-i18n="filter_label"></label>
+        <input id="doc-filter" type="search" data-i18n-placeholder="filter_placeholder" autocomplete="off">
+      </div>
+      <div id="doc-area" aria-live="polite"></div>
+    </div>
+  </main>
+  <div id="site-footer"></div>
+  <script src="config.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/library.js"></script>
+</body>
+</html>
