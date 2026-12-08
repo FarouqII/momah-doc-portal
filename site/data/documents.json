@@ -8,11 +8,12 @@
         "ar": ""
       },
       "description": {
-        "en": "",
-        "ar": ""
+        "en": "BOQ-01 sets a unified, nationwide method for measuring, structuring, coding and paying for stormwater drainage and flood risk mitigation works. Prepared for the Ministry of Municipalities and Housing, it gives quantity surveyors, municipalities, consultants, contractors and BIM teams the measurement rules, item hierarchies and payment procedures to follow from detailed design through construction, handover, and operation and maintenance. Its work sections cover preliminaries, pipes, manholes, inlets, trenchless works, culverts, channels, concrete, revetments, storage structures, pumping stations, sustainable drainage, road reinstatement, smart monitoring, testing and handover, and performance-based operation and maintenance items. It also defines net measurement rules, SI units, asset-linked item coding, joint measurement and variation controls, and digital model take-off checks, so that bids, payments and lifecycle cost records stay consistent and traceable.",
+        "ar": "تضع وثيقة BOQ-01 طريقة موحدة على مستوى المملكة لقياس أعمال تصريف مياه الأمطار والحد من مخاطر الفيضانات، وهيكلتها وترميزها ومحاسبة تنفيذها. وقد أُعدّت لوزارة البلديات والإسكان، وتزوّد مساحي الكميات والبلديات والاستشاريين والمقاولين وفرق نمذجة معلومات البناء (BIM) بقواعد القياس وتسلسل البنود وإجراءات الدفع التي يُعمل بها من التصميم التفصيلي حتى الإنشاء والتسليم والتشغيل والصيانة. وتشمل أقسام الأعمال البنود التمهيدية، والأنابيب، وغرف التفتيش، والمداخل، والأعمال غير الحفرية، والعبّارات، والقنوات، والخرسانة، وكسوة الضفاف والمنحدرات، ومنشآت التخزين، ومحطات الضخ، والصرف المستدام، وإعادة تأهيل الطرق، والمراقبة الذكية، والاختبار والتسليم، وبنود التشغيل والصيانة القائمة على الأداء. كما تحدد قواعد القياس الصافي، ووحدات النظام الدولي (SI)، وترميز البنود المرتبط بالأصول، وضوابط القياس المشترك والتغييرات، وفحوص حصر الكميات من النماذج الرقمية، بما يحافظ على اتساق العطاءات والمدفوعات وسجلات تكلفة دورة الحياة وإمكانية تتبعها."
       },
       "pdf": "documents/manuals/BOQ-01_Standard_Method_of_Measurement_and_Bills_of_Quantities_REV004.pdf",
-      "word": "documents/manuals/BOQ-01_Standard_Method_of_Measurement_and_Bills_of_Quantities_REV004.docx"
+      "word": "documents/manuals/BOQ-01_Standard_Method_of_Measurement_and_Bills_of_Quantities_REV004.docx",
+      "updated": "2026-12-08"
     },
     {
       "id": "cm-01-construction-commissioning-and-handover-manual-developed-rev001",
@@ -22,11 +23,12 @@
         "ar": ""
       },
       "description": {
-        "en": "",
-        "ar": ""
+        "en": "CM-01 sets out how stormwater drainage and flood mitigation works are tested, inspected, commissioned and handed over before they enter service. Written for engineers, contractors and operators, it follows the sequence from pre-commissioning checks and dry or wet functional tests, through system integration and trial operation, to formal acceptance. It covers hydraulic networks, pumping stations, storage facilities, control structures, telemetry and instrumentation, and safety and standby equipment, and checks operational readiness against the design documents, construction specifications, asset registers and O&M manuals. It also defines roles and responsibilities, hold and witness points, acceptance criteria, non-conformance handling, test logs and handover documentation, so that every asset is verified and documented before it is accepted.",
+        "ar": "يوضح CM-01 كيفية اختبار أعمال تصريف مياه الأمطار والحد من مخاطر الفيضانات وفحصها وتشغيلها تجريبياً وتسليمها قبل دخولها الخدمة. وهو موجّه للمهندسين والمقاولين والمشغّلين، ويتبع التسلسل من فحوص ما قبل التشغيل التجريبي والاختبارات الوظيفية الجافة أو الرطبة، مروراً بتكامل الأنظمة والتشغيل التجريبي، وصولاً إلى القبول الرسمي. ويشمل الشبكات الهيدروليكية، ومحطات الضخ، ومرافق التخزين، ومنشآت التحكم، وأنظمة القياس عن بُعد والأجهزة، ومعدات السلامة والمعدات الاحتياطية، ويتحقق من الجاهزية التشغيلية بمطابقتها لوثائق التصميم ومواصفات الإنشاء وسجلات الأصول وأدلة التشغيل والصيانة. كما يحدد الأدوار والمسؤوليات، ونقاط التوقف ونقاط المعاينة، ومعايير القبول، ومعالجة حالات عدم المطابقة، وسجلات الاختبار، ووثائق التسليم، بحيث يُتحقق من كل أصل ويُوثَّق قبل قبوله."
       },
       "pdf": "documents/manuals/CM-01_Construction_Commissioning_and_Handover_Manual_Developed_REV001.pdf",
-      "word": "documents/manuals/CM-01_Construction_Commissioning_and_Handover_Manual_Developed_REV001.docx"
+      "word": "documents/manuals/CM-01_Construction_Commissioning_and_Handover_Manual_Developed_REV001.docx",
+      "updated": "2026-12-08"
     },
     {
       "id": "cs-01-construction-specifications-developed-rev004",
@@ -36,11 +38,12 @@
         "ar": ""
       },
       "description": {
-        "en": "",
-        "ar": ""
+        "en": "CS-01 sets unified technical requirements for materials, workmanship, testing, acceptance and handover on stormwater drainage and flood mitigation projects. It does not replace project-specific design; it provides baseline standards, hold points, tolerances and cross-references from tender preparation through commissioning, operation and maintenance. Work sections 00–16 cover general site works and groundworks, networks, trenches and structures, pumping stations, SuDS, road reinstatement, smart monitoring and telemetry, commissioning, O&M and performance verification, supported by ISO/IEC 17025 testing, inspection and test plans, risk controls, worked examples, checklists and standard forms. Specification item codes match the work sections of BOQ-01 and link to SD-01, the design inputs (DM-01 to DM-04, MS-01, PS-01, DS-01), CM-01, AO-01 and OM-01, and any project-specific variations must be stated in the particular specifications.",
+        "ar": "تحدد CS-01 متطلبات فنية موحدة للمواد وجودة التنفيذ والاختبارات ومعايير القبول والتسليم في مشاريع تصريف مياه الأمطار والحد من مخاطر الفيضانات. وهي لا تحل محل التصميم الخاص بكل مشروع، بل تضع معايير أساسية ونقاط توقف وحدود سماح وإحالات مرجعية بين الوثائق، بدءاً من إعداد وثائق المناقصة ومروراً بالتشغيل التجريبي والتشغيل والصيانة. وتغطي أقسام الأعمال من 00 إلى 16 الأعمال العامة في الموقع والأعمال الترابية، والشبكات، والخنادق، والمنشآت، ومحطات الضخ، وأنظمة الصرف المستدام (SuDS)، وإعادة تأهيل الطرق، والمراقبة الذكية والقياس عن بُعد، والتشغيل التجريبي، والتشغيل والصيانة، والتحقق من الأداء، مدعومة باختبارات وفق المعيار ISO/IEC 17025، وخطط الفحص والاختبار، وضوابط المخاطر، وأمثلة تطبيقية، وقوائم تحقق، ونماذج قياسية. وتتوافق رموز بنود المواصفات مع أقسام الأعمال في BOQ-01 وترتبط بوثائق SD-01 ومدخلات التصميم (DM-01 إلى DM-04، وMS-01، وPS-01، وDS-01) وCM-01 وAO-01 وOM-01، ويجب النص صراحةً على أي تعديلات خاصة بالمشروع ضمن المواصفات الخاصة."
       },
       "pdf": "documents/manuals/CS-01_Construction_Specifications_Developed_REV004.pdf",
-      "word": "documents/manuals/CS-01_Construction_Specifications_Developed_REV004.docx"
+      "word": "documents/manuals/CS-01_Construction_Specifications_Developed_REV004.docx",
+      "updated": "2026-12-08"
     },
     {
       "id": "dm-01-flood-protection-and-hydraulic-structures-design-manual-rev1",
@@ -50,11 +53,12 @@
         "ar": ""
       },
       "description": {
-        "en": "",
-        "ar": ""
+        "en": "DM-01 sets design criteria, procedures and governance requirements for flood protection and hydraulic structures in Saudi Arabia. Prepared for the Ministry of Municipalities and Housing under the Technical Guidelines System, it gives engineers, reviewers and delivery teams performance-based design workflows with hold-point controls from concept through handover. It covers lined and unlined open channels, wadi training works, non-dam levees and flood walls, culverts and Irish crossings, hydraulic aspects of bridges, scour and channel protection, energy dissipators, debris control, small wadi detention structures, and outlets to receiving wadis. It also sets requirements for climate change allowances, sediment bulking, debris blockage, freeboard, hydraulic stability, structural and geotechnical compliance, and quality assurance deliverables, with the aim of safe, maintainable structures that manage exceedance flows without transferring risk to others.",
+        "ar": "يحدد DM-01 معايير التصميم والإجراءات ومتطلبات الحوكمة للمنشآت الهيدروليكية ومنشآت الحماية من الفيضانات في المملكة العربية السعودية. وقد أُعدّ لوزارة البلديات والإسكان ضمن نظام الإرشادات الفنية، ويزوّد المهندسين والمراجعين وفرق التنفيذ بمسارات تصميم قائمة على الأداء وضوابط نقاط التوقف، من مرحلة المفهوم حتى التسليم. ويشمل القنوات المفتوحة المبطّنة وغير المبطّنة، وأعمال تهذيب مجاري الأودية، والجسور الترابية الواقية غير المصنفة كسدود وجدران الحماية من الفيضانات، والعبّارات والمعابر المغمورة (Irish crossings)، والجوانب الهيدروليكية للجسور، وحماية القنوات من النحر، ومبددات الطاقة، والتحكم في الحطام، ومنشآت احتجاز المياه الصغيرة في الأودية، ومخارج التصريف إلى الأودية المستقبِلة. كما يحدد متطلبات بدلات تغير المناخ، وزيادة حجم الجريان بسبب الرواسب، وانسداد المنشآت بالحطام، والارتفاع الحر، والاستقرار الهيدروليكي، والامتثال الإنشائي والجيوتقني، ومخرجات ضمان الجودة، بهدف توفير منشآت آمنة وقابلة للصيانة تدير التدفقات التي تتجاوز السعة التصميمية دون نقل المخاطر إلى الآخرين."
       },
       "pdf": "documents/manuals/DM-01_Flood_Protection_and_Hydraulic_Structures_Design_Manual_REV1.pdf",
-      "word": "documents/manuals/DM-01_Flood_Protection_and_Hydraulic_Structures_Design_Manual_REV1.docx"
+      "word": "documents/manuals/DM-01_Flood_Protection_and_Hydraulic_Structures_Design_Manual_REV1.docx",
+      "updated": "2026-12-08"
     },
     {
       "id": "dm-02-stormwater-drainage-and-storage-systems-design-manual-2026-12-05",
@@ -64,25 +68,27 @@
         "ar": ""
       },
       "description": {
-        "en": "",
-        "ar": ""
+        "en": "DM-02 sets minimum design criteria, analysis procedures and approval requirements for urban stormwater drainage, storage and pumping systems in Saudi Arabia. Prepared for the Ministry of Municipalities and Housing under the Technical Guidelines System, it guides designers, reviewers, developers and operators on new, rehabilitation and subdivision projects, using minor and major system principles and quality assurance controls. It covers street flow and inlets, gravity pipes and manholes, outfalls up to the headwall and local apron, detention and retention storage, stormwater and tunnel pumping stations, overland exceedance paths in the major system, and sand and sediment management. It also sets requirements for climate allowances, inlet clogging factors, hydraulic grade line margins, sensitivity and uncertainty testing, digital asset coding, BIM and GIS deliverables, and hold-point reviews, so that designs achieve the PM-01 levels of service.",
+        "ar": "يحدد DM-02 الحد الأدنى من معايير التصميم وإجراءات التحليل ومتطلبات الاعتماد لأنظمة تصريف مياه الأمطار وتخزينها وضخها في المناطق الحضرية بالمملكة العربية السعودية. وقد أُعدّ لوزارة البلديات والإسكان ضمن نظام الإرشادات الفنية، ويرشد المصممين والمراجعين والمطورين والمشغّلين في المشاريع الجديدة ومشاريع إعادة التأهيل وتقسيم الأراضي، استناداً إلى مبادئ النظامين الفرعي والرئيسي وضوابط ضمان الجودة. ويشمل الجريان في الشوارع والمداخل، والأنابيب الانسيابية وغرف التفتيش، ومخارج التصريف حتى الجدار الأمامي والمنطقة المحيطة به، ومرافق الاحتجاز والتخزين، ومحطات ضخ مياه الأمطار والأنفاق، ومسارات الجريان السطحي للتدفقات التي تتجاوز سعة النظام الرئيسي، وإدارة الرمال والرواسب. كما يحدد متطلبات بدلات المناخ، وعوامل انسداد المداخل، وهوامش خط الانحدار الهيدروليكي، واختبارات الحساسية وعدم اليقين، وترميز الأصول الرقمية، ومخرجات BIM وGIS، ومراجعات نقاط التوقف، بما يحقق مستويات الخدمة المحددة في PM-01."
       },
       "pdf": "documents/manuals/DM-02 Stormwater Drainage and Storage Systems Design Manual_2026-12-05.pdf",
-      "word": "documents/manuals/DM-02 Stormwater Drainage and Storage Systems Design Manual_2026-12-05.docx"
+      "word": "documents/manuals/DM-02 Stormwater Drainage and Storage Systems Design Manual_2026-12-05.docx",
+      "updated": "2026-12-08"
     },
     {
       "id": "dm-03-groundwater-management-and-subsurface-drainage-design-manual-r004-3",
       "section": "manuals",
       "title": {
-        "en": "DM 03 Groundwater Management and Subsurface Drainage Design Manual R004(3)",
+        "en": "DM 03 Groundwater Management and Subsurface Drainage Design Manual R004",
         "ar": ""
       },
       "description": {
-        "en": "",
-        "ar": ""
+        "en": "DM-03 sets design criteria, investigation requirements and decision procedures for managing shallow groundwater and subsurface drainage in Saudi Arabia. Prepared for the Ministry of Municipalities and Housing under the Technical Guidelines System, it applies a water-balance approach and a priority hierarchy of alternatives, with compliance controls for engineers, reviewers, contractors and operators on new, rehabilitation and construction projects. It covers site investigation and monitoring wells, analytical and numerical groundwater modelling, gravity subsurface drainage and road subdrains, permanent groundwater lowering systems, temporary construction dewatering, structure flotation and chemical durability, pumped-water discharge, and coastal or sabkha conditions. It also sets requirements for settlement assessment and monitoring limits, filter and trench-plug design, discharge permits, digital asset coding and time-series data, and handover and post-commissioning monitoring, so that rising urban groundwater is managed sustainably without harming structures, roads or neighbouring assets.",
+        "ar": "يحدد DM-03 معايير التصميم ومتطلبات الاستقصاء وإجراءات اتخاذ القرار لإدارة المياه الجوفية الضحلة والصرف تحت السطحي في المملكة العربية السعودية. وقد أُعدّ لوزارة البلديات والإسكان ضمن نظام الإرشادات الفنية، ويعتمد نهج الميزان المائي وتسلسلاً لأولويات البدائل، مع ضوابط امتثال للمهندسين والمراجعين والمقاولين والمشغّلين في المشاريع الجديدة ومشاريع إعادة التأهيل والإنشاء. ويشمل الاستقصاء في الموقع وآبار المراقبة، ونمذجة المياه الجوفية التحليلية والعددية، والصرف تحت السطحي الانسيابي ومصارف الطرق الفرعية، وأنظمة خفض منسوب المياه الجوفية الدائمة، ونزح المياه المؤقت أثناء الإنشاء، وطفو المنشآت والمتانة الكيميائية، وتصريف المياه المضخوخة، وظروف المناطق الساحلية والسبخات. كما يحدد متطلبات تقييم الهبوط وحدود المراقبة، وتصميم المرشحات وسدادات الخنادق، وتصاريح التصريف، وترميز الأصول الرقمية وبيانات السلاسل الزمنية، والتسليم والمراقبة بعد التشغيل، بما يضمن إدارة ارتفاع منسوب المياه الجوفية في المدن بصورة مستدامة دون الإضرار بالمنشآت والطرق والأصول المجاورة."
       },
       "pdf": "documents/manuals/DM-03_Groundwater_Management_and_Subsurface_Drainage_Design_Manual_R004(3).pdf",
-      "word": "documents/manuals/DM-03_Groundwater_Management_and_Subsurface_Drainage_Design_Manual_R004(3).docx"
+      "word": "documents/manuals/DM-03_Groundwater_Management_and_Subsurface_Drainage_Design_Manual_R004(3).docx",
+      "updated": "2026-12-08"
     },
     {
       "id": "dm-04-sustainable-decentralized-and-nature-based-2026-12-02",
@@ -92,10 +98,12 @@
         "ar": ""
       },
       "description": {
-        "en": "",
-        "ar": ""
+        "en": "DM-04 provides a framework for managing stormwater close to its source through sustainable, decentralised and nature-based measures. Prepared for the Ministry of Municipalities and Housing, it gives engineers, planners, municipalities and developers design procedures, sizing methods and operating rules for source, site and regional controls. It covers rainfall interception and water-quality treatment, site infiltration classes, permeable paving, bioretention and bioswales, rainwater harvesting and managed aquifer recharge, together with arid-climate constraints such as sand accumulation, soil sensitivity and high evaporation. It also sets project classification tiers, design review gates, construction protection rules, GIS and BIM data standards, quality assurance controls and worked examples, to keep decentralised solutions consistent and maintainable while reducing runoff and pollution and supporting water reuse.",
+        "ar": "يوفر DM-04 إطاراً لإدارة مياه الأمطار قرب مصدرها عبر حلول مستدامة ولامركزية وقائمة على الطبيعة. وقد أُعدّ لوزارة البلديات والإسكان، ويزوّد المهندسين والمخططين والبلديات والمطورين بإجراءات التصميم وأساليب تحديد الأحجام والقواعد التشغيلية لضوابط المصدر والموقع والمستوى الإقليمي. ويشمل اعتراض مياه الأمطار ومعالجة جودتها، وتصنيفات تسرّب المياه في الموقع، والأرصفة النفّاذة، والاحتجاز الحيوي والمجاري الحيوية (bioswales)، وحصاد مياه الأمطار، وإعادة تغذية الخزانات الجوفية المُدارة، إضافة إلى قيود المناخ الجاف مثل تراكم الرمال وحساسية التربة وارتفاع التبخر. كما يحدد مستويات تصنيف المشاريع، وبوابات مراجعة التصميم، وقواعد حماية الأعمال أثناء الإنشاء، ومعايير بيانات GIS وBIM، وضوابط ضمان الجودة، وأمثلة تطبيقية، للحفاظ على اتساق الحلول اللامركزية وقابليتها للصيانة، مع الحد من الجريان السطحي والتلوث ودعم إعادة استخدام المياه."
       },
-      "word": "documents/manuals/DM-04_Sustainable_Decentralized_and_Nature-Based_2026-12-02.docx"
+      "word": "documents/manuals/DM-04_Sustainable_Decentralized_and_Nature-Based_2026-12-02.docx",
+      "updated": "2026-12-08",
+      "pdf": "documents/manuals/dm-04-sustainable-decentralized-and-nature-based-2026-12-02.pdf"
     },
     {
       "id": "ds-01-digital-engineering-gis-and-data-standard-2026-11-06",
@@ -105,12 +113,12 @@
         "ar": ""
       },
       "description": {
-        "en": "This document serves as the comprehensive digital engineering, geographic information system, and data standard (DS-01) supporting the National Stormwater Drainage and Flood Risk Mitigation Guidelines project for the Ministry of Municipalities and Housing in the Kingdom of Saudi Arabia. It establishes mandatory requirements, governance structures, and technical protocols for specifying, acquiring, validating, exchanging, and maintaining flood and stormwater information across project lifecycles. By enforcing consistent spatial reference frames, schema populations, quality assurance procedures, and risk-based decision frameworks, the standard ensures that all digital deliverables, hydrometric models, asset information models, and spatial datasets are fully controlled, interoperable, and fit for purpose.",
-        "ar": "تُعد هذه الوثيقة المعيار الشامل للهندسة الرقمية، ونظم المعلومات الجغرافية، والبيانات (DS-01)، الذي يدعم مشروع \"المبادئ التوجيهية الوطنية لتصريف مياه الأمطار والحد من مخاطر الفيضانات\" التابع لوزارة البلديات والإسكان في المملكة العربية السعودية. ويحدد هذا المعيار المتطلبات الإلزامية، وهياكل الحوكمة، والبروتوكولات الفنية اللازمة لتحديد بيانات الفيضانات ومياه الأمطار، والحصول عليها، والتحقق من صحتها، وتبادلها، وصيانتها طوال دورة حياة المشروع. ومن خلال فرض أطر مرجعية مكانية موحدة، وهياكل بيانات محددة، وإجراءات لضمان الجودة، وأطر عمل لاتخاذ القرارات القائمة على تقييم المخاطر؛ يضمن هذا المعيار أن تكون جميع المخرجات الرقمية، والنماذج الهيدرومترية، ونماذج معلومات الأصول، ومجموعات البيانات المكانية خاضعة للتحكم الكامل، وقابلة للتشغيل البيني، ومناسبة تماماً للغرض المخصص لها."
+        "en": "DS-01 is a nationwide standard for specifying, acquiring, validating, exchanging and maintaining digital and geospatial information on stormwater drainage and flood mitigation assets. Prepared for the Ministry of Municipalities and Housing under the National Guidance System for Stormwater Drainage and Flood Risk Mitigation, it sets the technical rules, lifecycle gates and data procedures that municipalities, engineers, modellers and other stakeholders follow across planning, design, construction, operation and maintenance. It covers survey, LiDAR and terrain data; hydrological and hydraulic models and scenarios; GIS, BIM and Asset Information Models; operational dashboards, digital twins and AI use cases; and metadata, exchange packages, security and change management. It also establishes spatial reference standards, consequence-graded quality and accuracy requirements, persistent identifiers, release gates and quality assurance checks, so that digital information and flood-related decisions stay accurate, traceable and interoperable.",
+        "ar": "يُعدّ DS-01 معياراً موحداً على مستوى المملكة لتحديد المعلومات الرقمية والمكانية الخاصة بأصول تصريف مياه الأمطار والحد من الفيضانات وجمعها والتحقق منها وتبادلها وصيانتها. وقد أُعدّ لوزارة البلديات والإسكان ضمن النظام الوطني للإرشاد في مجال تصريف مياه الأمطار والحد من مخاطر الفيضانات، ويضع القواعد الفنية ومراحل دورة الحياة وإجراءات البيانات التي تتبعها البلديات والمهندسون ومعدّو النماذج وسائر الأطراف المعنية في التخطيط والتصميم والإنشاء والتشغيل والصيانة. ويشمل بيانات المسح وLiDAR والتضاريس، والنماذج والسيناريوهات الهيدرولوجية والهيدروليكية، ونظم المعلومات الجغرافية (GIS)، ونمذجة معلومات البناء (BIM) ونماذج معلومات الأصول، ولوحات المتابعة التشغيلية، والتوائم الرقمية، وحالات استخدام الذكاء الاصطناعي، إضافة إلى البيانات الوصفية وحزم التبادل والأمن وإدارة التغيير. كما يحدد المراجع المكانية، ومتطلبات الجودة والدقة المتدرجة بحسب العواقب، والمعرّفات الدائمة، وبوابات الإصدار، وفحوص ضمان الجودة، بما يضمن بقاء المعلومات الرقمية والقرارات المتعلقة بالفيضانات دقيقة وقابلة للتتبع ومتوافقة بين الأنظمة."
       },
       "pdf": "documents/manuals/DS-01 Digital Engineering GIS and Data Standard 2026-11-06.pdf",
       "word": "documents/manuals/DS-01 Digital Engineering GIS and Data Standard 2026-11-06.docx",
-      "updated": "2026-12-07"
+      "updated": "2026-12-08"
     },
     {
       "id": "fw-01-national-flood-risk-management-framework-2026-11-09",
@@ -120,11 +128,12 @@
         "ar": ""
       },
       "description": {
-        "en": "",
-        "ar": ""
+        "en": "FW-01 is the national framework for identifying, assessing, managing and mitigating flood risk in Saudi Arabia. Prepared for the Ministry of Municipalities and Housing, it sets the governance, policies and technical decision procedures that municipalities, engineers, planners and other stakeholders follow throughout flood mitigation and stormwater drainage projects. It covers flood hazard classification and mapping, hydrological and hydraulic assessments, protection of wadis and natural drainage paths, development restrictions in flood-prone areas, climate change considerations, flood risk evaluation, and Flood Early Warning Systems (FEWS). It also defines institutional responsibilities, approval procedures, performance standards, data and GIS requirements, quality assurance processes and risk acceptance criteria, so that flood-related decisions are consistent, evidence-based and accountable.",
+        "ar": "يمثل FW-01 الإطار الوطني لتحديد مخاطر الفيضانات وتقييمها وإدارتها والحد منها في المملكة العربية السعودية. وقد أُعدّ لوزارة البلديات والإسكان، ويضع الحوكمة والسياسات وإجراءات اتخاذ القرار الفني التي تتبعها البلديات والمهندسون والمخططون وسائر الأطراف المعنية طوال مشاريع الحد من مخاطر الفيضانات وتصريف مياه الأمطار. ويشمل تصنيف أخطار الفيضانات ورسم خرائطها، والتقييمات الهيدرولوجية والهيدروليكية، وحماية الأودية ومسارات التصريف الطبيعية، وقيود التطوير في المناطق المعرضة للفيضانات، واعتبارات تغير المناخ، وتقييم مخاطر الفيضانات، وأنظمة الإنذار المبكر من الفيضانات (FEWS). كما يحدد المسؤوليات المؤسسية، وإجراءات الاعتماد، ومعايير الأداء، ومتطلبات البيانات ونظم المعلومات الجغرافية، وعمليات ضمان الجودة، ومعايير قبول المخاطر، بما يضمن اتساق القرارات المتعلقة بالفيضانات واستنادها إلى الأدلة وخضوعها للمساءلة."
       },
       "pdf": "documents/manuals/FW-01 National Flood Risk Management Framework_2026-11-09.pdf",
-      "word": "documents/manuals/FW-01 National Flood Risk Management Framework_2026-11-09.docx"
+      "word": "documents/manuals/FW-01 National Flood Risk Management Framework_2026-11-09.docx",
+      "updated": "2026-12-08"
     },
     {
       "id": "gl-01-planning-risk-assessment-and-climate-resilience-guideline-2026-11-15",
@@ -134,11 +143,12 @@
         "ar": ""
       },
       "description": {
-        "en": "",
-        "ar": ""
+        "en": "GL-01 gives technical and procedural guidance for flood risk assessments and for climate-resilient stormwater and flood mitigation master plans in Saudi Arabia. It shows authorities and engineering consultants how to establish baseline conditions, evaluate hazards and vulnerabilities, allow for future climate and urban growth, and compare mitigation options. It addresses flood risk mapping, land-use planning, natural drainage corridors (wadis), sustainable drainage (SuDS), infrastructure requirements, cost-benefit analysis and prioritisation of interventions, with emphasis on evidence-based decisions, uncertainty and lifecycle assessment of alternatives, so that proposed solutions are technically feasible, economically justified, environmentally responsible and maintainable. It also specifies the required master plan deliverables, stakeholder responsibilities, quality assurance, risk registers, monitoring arrangements and adaptive management measures, so that plans remain effective as conditions change.",
+        "ar": "يقدم GL-01 إرشادات فنية وإجرائية لإجراء تقييمات مخاطر الفيضانات وإعداد خطط رئيسية لتصريف مياه الأمطار والحد من الفيضانات تتسم بالقدرة على التكيف مع تغير المناخ في المملكة العربية السعودية. ويبيّن للجهات المختصة والاستشاريين الهندسيين كيفية تحديد الظروف الأساسية، وتقييم الأخطار ومواطن الضعف، وأخذ المناخ المستقبلي والنمو الحضري في الحسبان، والمقارنة بين خيارات الحد من المخاطر. ويتناول رسم خرائط مخاطر الفيضانات، وتخطيط استخدام الأراضي، وممرات التصريف الطبيعية (الأودية)، وحلول الصرف المستدام (SuDS)، ومتطلبات البنية التحتية، وتحليل التكلفة والعائد، وتحديد أولويات التدخلات، مع التركيز على القرارات المبنية على الأدلة، وتقييم عدم اليقين، وتقييم البدائل على مدى دورة حياتها، بحيث تكون الحلول المقترحة ممكنة فنياً ومبررة اقتصادياً ومسؤولة بيئياً وقابلة للصيانة. كما يحدد مخرجات الخطة الرئيسية المطلوبة، ومسؤوليات الأطراف المعنية، وضمان الجودة، وسجلات المخاطر، وترتيبات المراقبة، وتدابير الإدارة التكيفية، لضمان استمرار فعالية الخطط مع تغير الظروف."
       },
       "pdf": "documents/manuals/GL-01 Planning Risk Assessment and Climate Resilience Guideline_2026-11-15.pdf",
-      "word": "documents/manuals/GL-01 Planning Risk Assessment and Climate Resilience Guideline_2026-11-15.docx"
+      "word": "documents/manuals/GL-01 Planning Risk Assessment and Climate Resilience Guideline_2026-11-15.docx",
+      "updated": "2026-12-08"
     },
     {
       "id": "gl-02-hydrological-and-hydraulic-studies-guideline-developed-rev001",
@@ -148,10 +158,12 @@
         "ar": ""
       },
       "description": {
-        "en": "",
-        "ar": ""
+        "en": "GL-02 is the Hydrological and Hydraulic Studies Guideline issued by the Ministry of Municipalities and Housing under its Technical Guidelines System for Stormwater Drainage and Flood Risk Mitigation. Tailored to the Kingdom's arid hydrology, with intense short-duration storms, sparse gauging data, wadi transmission losses and sediment and debris transport, it sets standard procedures, study tiers from S1 screening to S3 detailed, data quality and terrain accuracy requirements, rainfall frequency and CMIP6 climate-adjusted design storms, rainfall–runoff and 1D/2D hydraulic modelling practice, and acceptance and review hold points. It also covers assessing network levels of service, subdivision drainage controls under the Urban Boundary Executive Regulation, existing dams and early warning inputs, and the production of GIS hazard maps (H1–H4, HV1–HV6, DEFRA hazard ratings) and effective floodways and wadi buffers to support land-use planning and flood risk management.",
+        "ar": "يمثل GL-02 دليل الدراسات الهيدرولوجية والهيدروليكية الصادر عن وزارة البلديات والإسكان ضمن نظام الإرشادات الفنية لتصريف مياه الأمطار والحد من مخاطر الفيضانات. وقد صُمم بما يلائم الهيدرولوجيا الجافة في المملكة، بما تتسم به من عواصف شديدة قصيرة المدة وقلة بيانات القياس وفواقد الجريان في مجاري الأودية ونقل الرواسب والحطام، ويحدد إجراءات موحدة، ومستويات للدراسة من الفحص الأولي (S1) إلى التفصيلية (S3)، ومتطلبات جودة البيانات ودقة التضاريس، وتكرار هطول الأمطار، وعواصف التصميم المعدّلة مناخياً وفق CMIP6، وممارسات نمذجة الجريان المطري والنمذجة الهيدروليكية أحادية وثنائية الأبعاد، ونقاط التوقف للقبول والمراجعة. كما يتناول تقييم مستويات خدمة الشبكات، وضوابط تصريف تقسيمات الأراضي بموجب اللائحة التنفيذية لحدود النطاق العمراني، والسدود القائمة، ومدخلات الإنذار المبكر، وإنتاج خرائط أخطار GIS (H1–H4 وHV1–HV6 وتصنيفات أخطار DEFRA) وتحديد المجاري الفيضية الفعالة والمناطق العازلة للأودية لدعم تخطيط استخدام الأراضي وإدارة مخاطر الفيضانات."
       },
-      "pdf": "documents/manuals/GL-02_Hydrological_and_Hydraulic_Studies_Guideline_Developed_REV001.pdf"
+      "pdf": "documents/manuals/GL-02_Hydrological_and_Hydraulic_Studies_Guideline_Developed_REV001.pdf",
+      "updated": "2026-12-08",
+      "word": "documents/manuals/gl-02-hydrological-and-hydraulic-studies-guideline-developed-rev001.docx"
     },
     {
       "id": "gl-03-monitoring-forecasting-and-early-warning-guideline-2026-11-15",
@@ -161,11 +173,12 @@
         "ar": ""
       },
       "description": {
-        "en": "",
-        "ar": ""
+        "en": "GL-03 is the Monitoring, Forecasting and Early Warning Guideline issued by the Ministry of Municipalities and Housing under its National Guidance System for Stormwater Drainage and Flood Risk Mitigation. Designed for rapid-onset flash floods in arid catchments, wadis and urban areas, it sets design-stage requirements that link observations and forecasts to approved triggers, local protective actions and statutory warning pathways, while keeping a clear boundary between local asset actions and official public alerts issued by competent authorities such as the NCM and Civil Defense. It covers hydrometric network design, usable warning lead time and latency budgets, data quality and metadata (aligned with DS-01), forecast interfaces, asset-specific monitoring for tunnels, underpasses, bridges and dams, and digital, GIS, BIM and AI assurance and cybersecurity (NCA/NDMO). It also includes the standalone smart stormwater infrastructure manual (DM-05) on IoT, automated gates, smart pump stations, digital twins and real-time control, with submission templates and review checklists.",
+        "ar": "يمثل GL-03 دليل الرصد والتنبؤ والإنذار المبكر الصادر عن وزارة البلديات والإسكان ضمن نظامها الوطني للإرشاد في مجال تصريف مياه الأمطار والحد من مخاطر الفيضانات. وقد صُمم للفيضانات المفاجئة سريعة الحدوث في أحواض التصريف الجافة والأودية والمناطق الحضرية، ويحدد متطلبات مرحلة التصميم التي تربط الرصد والتنبؤات بعتبات التفعيل المعتمدة وإجراءات الحماية المحلية ومسارات الإنذار النظامية، مع الفصل الواضح بين إجراءات الأصول المحلية والتنبيهات العامة الرسمية الصادرة عن الجهات المختصة مثل المركز الوطني للأرصاد (NCM) والدفاع المدني. ويشمل تصميم شبكة القياس الهيدرومترية، وزمن الإنذار المتاح وميزانيات زمن التأخير، وجودة البيانات والبيانات الوصفية (بما يتوافق مع DS-01)، وواجهات التنبؤ، والمراقبة الخاصة بالأصول مثل الأنفاق والممرات السفلية والجسور والسدود، وضمان الأنظمة الرقمية وGIS وBIM والذكاء الاصطناعي والأمن السيبراني (NCA/NDMO). كما يتضمن الدليل المستقل للبنية التحتية الذكية لمياه الأمطار (DM-05) الذي يغطي إنترنت الأشياء والبوابات الآلية ومحطات الضخ الذكية والتوائم الرقمية والتحكم في الزمن الفعلي، إضافة إلى نماذج التقديم وقوائم المراجعة."
       },
       "pdf": "documents/manuals/GL-03 Monitoring Forecasting and Early Warning Guideline_2026-11-15.pdf",
-      "word": "documents/manuals/GL-03 Monitoring Forecasting and Early Warning Guideline_2026-11-15.docx"
+      "word": "documents/manuals/GL-03 Monitoring Forecasting and Early Warning Guideline_2026-11-15.docx",
+      "updated": "2026-12-08"
     },
     {
       "id": "om-01-operation-maintenance-and-performance-management-manual-rev001",
@@ -175,11 +188,12 @@
         "ar": ""
       },
       "description": {
-        "en": "",
-        "ar": ""
+        "en": "OM-01 is the Operation, Maintenance and Performance Management Manual issued by the Ministry of Municipalities and Housing under its Technical Guidelines System for Stormwater Drainage and Flood Risk Mitigation (Level 5, Operation and Asset Management). Built on the Ministry's Flood Facilities Operation and Maintenance Manual and aligned with TG-00, PM-01, BOQ-01, DS-01, MS-01 and AO-01, it sets minimum requirements for operating and maintaining stormwater pipes, inlets, manholes, culverts, channels, basins, outfalls, flood walls, sustainable drainage elements, groundwater lowering systems, pumping stations, mobile equipment, and monitoring and warning devices. It covers operating models and contract rules, maintenance strategies including reliability-centred maintenance, criticality and risk scoring, periodic and post-event inspections, a unified 1–5 condition scale, pre-season readiness and the readiness index, rain event reporting, CMMS work orders and spare parts, KPIs and payment deductions, confined space and road work safety, environmental permits and sediment disposal, quality assurance, and data exchange and renewal referrals to AO-01.",
+        "ar": "يمثل OM-01 دليل التشغيل والصيانة وإدارة الأداء الصادر عن وزارة البلديات والإسكان ضمن نظام الإرشادات الفنية لتصريف مياه الأمطار والحد من مخاطر الفيضانات (المستوى الخامس: التشغيل وإدارة الأصول). وهو مبني على دليل الوزارة لتشغيل وصيانة مرافق درء مخاطر الفيضانات، ويتوافق مع وثائق TG-00 وPM-01 وBOQ-01 وDS-01 وMS-01 وAO-01، ويضع الحد الأدنى من متطلبات تشغيل وصيانة أنابيب تصريف مياه الأمطار ومداخلها وغرف التفتيش والعبّارات والقنوات والأحواض ومخارج التصريف وجدران الحماية من الفيضانات وعناصر الصرف المستدام وأنظمة خفض منسوب المياه الجوفية ومحطات الضخ والمعدات المتنقلة وأجهزة المراقبة والإنذار. ويشمل نماذج التشغيل وقواعد التعاقد، واستراتيجيات الصيانة ومنها الصيانة المرتكزة على الموثوقية، وتقييم الأهمية والمخاطر، والفحوص الدورية والفحوص التي تلي الأمطار، ومقياساً موحداً لحالة الأصول من 1 إلى 5، وجاهزية ما قبل الموسم ومؤشر الجاهزية، والإبلاغ أثناء الأحداث المطرية، وأوامر العمل في نظام إدارة الصيانة (CMMS) وقطع الغيار، ومؤشرات الأداء الرئيسية وخصومات الدفع، والسلامة في الأماكن المغلقة وأعمال الطرق، والتصاريح البيئية والتخلص من الرواسب، وضمان الجودة، وتبادل البيانات وإحالات التجديد إلى AO-01."
       },
       "pdf": "documents/manuals/OM-01 - Operation, Maintenance and Performance Management Manual-REV001.pdf",
-      "word": "documents/manuals/OM-01 - Operation, Maintenance and Performance Management Manual-REV001.docx"
+      "word": "documents/manuals/OM-01 - Operation, Maintenance and Performance Management Manual-REV001.docx",
+      "updated": "2026-12-08"
     },
     {
       "id": "pm-01-performance-levels-of-service-and-risk-index-standard-2026-11-10",
@@ -189,11 +203,12 @@
         "ar": ""
       },
       "description": {
-        "en": "",
-        "ar": ""
+        "en": "PM-01 defines the measurable service commitments, hydraulic and receptor performance criteria, risk screening methods and governance evidence required for stormwater drainage and flood mitigation projects in Saudi Arabia. Prepared for the Ministry of Municipalities and Housing under the national stormwater and flood mitigation guidelines suite, it guides consultants, municipal reviewers, asset owners, risk analysts and independent checkers from planning and design through commissioning, operation and renewal. It covers regulatory applicability and settlement classifications, geographic design and check storm criteria, receptor flood thresholds, mandatory climate change assessments, risk scoring and non-compensatory flags, KPIs, hotspot management, residual risk acceptance, and DS-01 digital and GIS deliverables. It also provides standard checklists, templates, forms and approval records that keep technical findings, risk indices and formal statutory decisions clearly separate and traceable.",
+        "ar": "يحدد PM-01 التزامات الخدمة القابلة للقياس، ومعايير الأداء الهيدروليكي وأداء المتلقّين للأخطار (المباني والمنشآت المتأثرة)، وأساليب الفحص الأولي للمخاطر، وأدلة الحوكمة المطلوبة لمشاريع تصريف مياه الأمطار والحد من الفيضانات في المملكة العربية السعودية. وقد أُعدّ لوزارة البلديات والإسكان ضمن مجموعة الإرشادات الوطنية لتصريف مياه الأمطار والحد من الفيضانات، ويرشد الاستشاريين والمراجعين في البلديات ومالكي الأصول ومحللي المخاطر والمدققين المستقلين، من التخطيط والتصميم مروراً بالتشغيل التجريبي والتشغيل وحتى التجديد. ويشمل نطاق التطبيق النظامي وتصنيفات التجمعات العمرانية، ومعايير العواصف التصميمية وعواصف الفحص بحسب الموقع الجغرافي، وعتبات الفيضان للمتلقّين، وتقييمات تغير المناخ الإلزامية، وتصنيف المخاطر والمؤشرات غير القابلة للتعويض (non-compensatory flags)، ومؤشرات الأداء الرئيسية، وإدارة النقاط الساخنة، وقبول المخاطر المتبقية، ومخرجات DS-01 الرقمية وGIS. كما يوفر قوائم تحقق ونماذج وسجلات اعتماد موحدة تُبقي النتائج الفنية ومؤشرات المخاطر والقرارات النظامية الرسمية منفصلة بوضوح وقابلة للتتبع."
       },
       "pdf": "documents/manuals/PM-01 Performance Levels of Service and Risk Index Standard_2026-11-10.pdf",
-      "word": "documents/manuals/PM-01 Performance Levels of Service and Risk Index Standard_2026-11-10.docx"
+      "word": "documents/manuals/PM-01 Performance Levels of Service and Risk Index Standard_2026-11-10.docx",
+      "updated": "2026-12-08"
     }
   ]
 }
