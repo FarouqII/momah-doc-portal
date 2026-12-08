@@ -1,0 +1,69 @@
+diff -ruN a/server/admin/admin.css b/server/admin/admin.css
+--- a/server/admin/admin.css	2026-12-08 16:46:46.692290612 +0300
++++ b/server/admin/admin.css	2026-12-08 16:46:46.693724125 +0300
+@@ -45,3 +45,7 @@
+ [hidden] { display: none !important; }
+ .ar-group { border-top: 2px solid var(--border); padding-top: .9rem; margin-top: .6rem; }
+ .ar-group h3 { margin: 0 0 .2rem; font-size: 1rem; }
++
++/* Floating document name while editing (shown once the heading has scrolled out of view) */
++.sticky-title { position: fixed; inset-block-start: .6rem; inset-inline: 0; margin-inline: auto; width: fit-content; max-width: min(92vw, 42rem); z-index: 40; padding: .45rem 1.1rem; border-radius: 999px; background: var(--teal, #046B6A); color: #fff; font-size: .92rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; box-shadow: 0 6px 20px rgba(0, 0, 0, .25); opacity: 0; transform: translateY(-140%); pointer-events: none; transition: opacity .2s ease, transform .2s ease; }
++.sticky-title.show { opacity: 1; transform: none; }
+diff -ruN a/server/lib/catalog.mjs b/server/lib/catalog.mjs
+--- a/server/lib/catalog.mjs	2026-12-08 16:46:46.691881123 +0300
++++ b/server/lib/catalog.mjs	2026-12-08 16:46:46.693187560 +0300
+@@ -46,9 +46,7 @@
+ async function backup() {
+   if (!(await exists(CATALOG))) return;
+   await fsp.mkdir(BACKUPS, { recursive: true });
+-  await fsp.copyFile(CATALOG, path.join(BACKUPS, `documents-${stamp()}-${crypto.randomBytes(2).toString("hex")}.json`));
+-  const all = (await fsp.readdir(BACKUPS)).sort();
+-  for (const old of all.slice(0, Math.max(0, all.length - 50))) await fsp.rm(path.join(BACKUPS, old), { force: true });
++  await fsp.copyFile(CATALOG, path.join(BACKUPS, "documents-latest.json"));   // one rolling copy: the state before the most recent change
+ }
+ async function moveFile(from, to) {
+   await fsp.mkdir(path.dirname(to), { recursive: true });
+diff -ruN a/server/lib/comments.mjs b/server/lib/comments.mjs
+--- a/server/lib/comments.mjs	2026-12-08 16:46:46.692103754 +0300
++++ b/server/lib/comments.mjs	2026-12-08 16:46:46.693320542 +0300
+@@ -47,12 +47,9 @@
+ async function backup() {
+   try { await fsp.access(FILE); } catch { return; }
+   await fsp.mkdir(BACKUPS, { recursive: true });
+-  const stamp = new Date().toISOString().replace(/[-:T]/g, "").slice(0, 14);
+-  const dest = path.join(BACKUPS, `comments-${stamp}-${crypto.randomBytes(2).toString("hex")}.json`);
++  const dest = path.join(BACKUPS, "comments-latest.json");   // one rolling copy: the state before the most recent deletion
+   await fsp.copyFile(FILE, dest);
+   await fsp.chmod(dest, 0o600).catch(() => {});
+-  const all = (await fsp.readdir(BACKUPS)).sort();
+-  for (const old of all.slice(0, Math.max(0, all.length - 20))) await fsp.rm(path.join(BACKUPS, old), { force: true });
+ }
+ 
+ // ---------- what each audience may see ----------
+diff -ruN a/site/css/styles.css b/site/css/styles.css
+--- a/site/css/styles.css	2026-12-08 16:46:46.692677162 +0300
++++ b/site/css/styles.css	2026-12-08 16:46:46.693925243 +0300
+@@ -126,3 +126,23 @@
+ .doc-lang-btn[aria-pressed="true"] { background: var(--teal); color: var(--white); }
+ .doc-lang-btn:focus-visible { outline: 3px solid var(--green); outline-offset: 2px; }
+ .doc-lang-note { margin: 0; font-size: .9rem; color: var(--heading); }
++
++/* Previous / next document */
++.doc-pager { display: flex; align-items: stretch; justify-content: space-between; gap: .75rem; margin-block: .25rem 1rem; }
++.pager-gap { flex: 1 1 0; }
++.pager-link { flex: 1 1 0; min-width: 0; display: flex; align-items: center; gap: .6rem; padding: .55rem .8rem; background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); color: var(--teal); text-decoration: none; }
++.pager-link.next { justify-content: flex-end; text-align: end; }
++.pager-link:hover { border-color: var(--teal); background: #f4f9f9; }
++.pager-link:focus-visible { outline: 3px solid var(--green); outline-offset: 2px; }
++.pager-link svg { flex: none; }
++[dir="rtl"] .pager-link svg { transform: scaleX(-1); }
++.pager-text { display: grid; min-width: 0; }
++.pager-text small { color: var(--text); font-size: .78rem; }
++.pager-text strong { font-size: .92rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
++.pager-count { align-self: center; flex: none; font-size: .85rem; color: var(--text); }
++@media (max-width: 640px) { .pager-count { display: none; } .pager-text small { display: none; } }
++
++/* Floating document name (appears once the heading has scrolled out of view) */
++.sticky-title { position: fixed; inset-block-start: .6rem; inset-inline: 0; margin-inline: auto; width: fit-content; max-width: min(92vw, 42rem); z-index: 40; padding: .45rem 1.1rem; border-radius: 999px; background: var(--teal); color: var(--white); font-size: .92rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; box-shadow: 0 6px 20px rgba(0, 0, 0, .25); opacity: 0; transform: translateY(-140%); pointer-events: none; transition: opacity .2s ease, transform .2s ease; }
++.sticky-title.show { opacity: 1; transform: none; }
++@media (prefers-reduced-motion: reduce) { .sticky-title { transition: none; } }

@@ -126,3 +126,23 @@ mark { background: var(--green); color: #1d2a2a; padding: 0 .15em; border-radius
 .doc-lang-btn[aria-pressed="true"] { background: var(--teal); color: var(--white); }
 .doc-lang-btn:focus-visible { outline: 3px solid var(--green); outline-offset: 2px; }
 .doc-lang-note { margin: 0; font-size: .9rem; color: var(--heading); }
+
+/* Previous / next document */
+.doc-pager { display: flex; align-items: stretch; justify-content: space-between; gap: .75rem; margin-block: .25rem 1rem; }
+.pager-gap { flex: 1 1 0; }
+.pager-link { flex: 1 1 0; min-width: 0; display: flex; align-items: center; gap: .6rem; padding: .55rem .8rem; background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); color: var(--teal); text-decoration: none; }
+.pager-link.next { justify-content: flex-end; text-align: end; }
+.pager-link:hover { border-color: var(--teal); background: #f4f9f9; }
+.pager-link:focus-visible { outline: 3px solid var(--green); outline-offset: 2px; }
+.pager-link svg { flex: none; }
+[dir="rtl"] .pager-link svg { transform: scaleX(-1); }
+.pager-text { display: grid; min-width: 0; }
+.pager-text small { color: var(--text); font-size: .78rem; }
+.pager-text strong { font-size: .92rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pager-count { align-self: center; flex: none; font-size: .85rem; color: var(--text); }
+@media (max-width: 640px) { .pager-count { display: none; } .pager-text small { display: none; } }
+
+/* Floating document name (appears once the heading has scrolled out of view) */
+.sticky-title { position: fixed; inset-block-start: .6rem; inset-inline: 0; margin-inline: auto; width: fit-content; max-width: min(92vw, 42rem); z-index: 40; padding: .45rem 1.1rem; border-radius: 999px; background: var(--teal); color: var(--white); font-size: .92rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; box-shadow: 0 6px 20px rgba(0, 0, 0, .25); opacity: 0; transform: translateY(-140%); pointer-events: none; transition: opacity .2s ease, transform .2s ease; }
+.sticky-title.show { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .sticky-title { transition: none; } }

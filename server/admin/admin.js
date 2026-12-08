@@ -103,10 +103,29 @@ const comments = initComments({
 });
 
 // ---------- chrome ----------
+/** Floating pill with the document's name, shown while editing once the heading has scrolled out of view. */
+let stickyPill = null, stickyWatch = null;
+function clearSticky() {
+  if (stickyWatch) { stickyWatch.disconnect(); stickyWatch = null; }
+  if (stickyPill) { stickyPill.remove(); stickyPill = null; }
+}
+function watchHeading(h1, text) {
+  clearSticky();
+  if (!h1 || !text || !("IntersectionObserver" in window)) return;
+  stickyPill = document.createElement("div");
+  stickyPill.className = "sticky-title"; stickyPill.setAttribute("aria-hidden", "true"); stickyPill.textContent = text;
+  document.body.appendChild(stickyPill);
+  stickyWatch = new IntersectionObserver((entries) => {
+    const e = entries[0];
+    stickyPill.classList.toggle("show", !e.isIntersecting && e.boundingClientRect.bottom < 0);
+  });
+  stickyWatch.observe(h1);
+}
 function chrome() {
   document.documentElement.lang = lang;
   document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
   document.title = t("title");
+  clearSticky();
   const lb = document.getElementById("lang-btn"); lb.textContent = t("lang"); lb.hidden = view === "form";
   const ob = document.getElementById("logout-btn"); ob.textContent = t("logout"); ob.hidden = view === "login";
 }
@@ -190,6 +209,7 @@ async function extractPdf(file, onProgress) {
 // ---------- add / edit form ----------
 function renderForm(doc) {
   view = "form"; chrome();
+  window.scrollTo(0, 0);   // the form opens at the top, not wherever the list was scrolled to
   const editing = Boolean(doc);
   const st = { files: {}, remove: new Set(), pages: null, pagesAr: null, busy: false };
 
@@ -228,6 +248,7 @@ function renderForm(doc) {
   const msg = (cls, html) => { $("form-msg").innerHTML = html ? `<div class="notice ${cls}">${html}</div>` : ""; };
   const back = () => show("list");
   $("back").addEventListener("click", back); $("cancel").addEventListener("click", back);
+  if (editing) watchHeading(app.querySelector(".bar h1"), (lang === "ar" ? doc.title.ar || doc.title.en : doc.title.en || doc.title.ar) || doc.id);
 
   app.querySelectorAll("[data-remove]").forEach((c) => c.addEventListener("change", () => { c.checked ? st.remove.add(c.dataset.remove) : st.remove.delete(c.dataset.remove); }));
     KINDS.forEach((k) => $("f-" + k).addEventListener("change", (e) => { st.files[k] = e.target.files[0] || null; syncSlots(); }));
@@ -296,7 +317,7 @@ function renderForm(doc) {
       if (err.code !== "unauthorized") msg("error", esc(errText(err)));
     }
   });
-  $(editing ? "title-en" : "f-pdf").focus();
+  $(editing ? "title-en" : "f-pdf").focus({ preventScroll: true });
 }
 
 // ---------- start ----------

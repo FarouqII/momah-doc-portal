@@ -47,12 +47,9 @@ async function save(state) {
 async function backup() {
   try { await fsp.access(FILE); } catch { return; }
   await fsp.mkdir(BACKUPS, { recursive: true });
-  const stamp = new Date().toISOString().replace(/[-:T]/g, "").slice(0, 14);
-  const dest = path.join(BACKUPS, `comments-${stamp}-${crypto.randomBytes(2).toString("hex")}.json`);
+  const dest = path.join(BACKUPS, "comments-latest.json");   // one rolling copy: the state before the most recent deletion
   await fsp.copyFile(FILE, dest);
   await fsp.chmod(dest, 0o600).catch(() => {});
-  const all = (await fsp.readdir(BACKUPS)).sort();
-  for (const old of all.slice(0, Math.max(0, all.length - 20))) await fsp.rm(path.join(BACKUPS, old), { force: true });
 }
 
 // ---------- what each audience may see ----------

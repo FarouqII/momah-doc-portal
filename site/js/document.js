@@ -4,6 +4,7 @@
   var id = params.get("id");
   var area = document.getElementById("doc-area");
   var doc = null,
+    all = [],
     status = "loading";
   var viewerSrc = null,
     viewerFile = null; // kept so switching the page language does not reload the viewer
@@ -120,12 +121,52 @@
         Portal.t(lang === "ar" ? "only_ar" : "only_en") +
         "</p>";
     }
+    // previous / next document of the same section, in the order of the list page
+    var same = all.filter(function (d) {
+      return d.section === doc.section;
+    });
+    var pos = same.indexOf(doc),
+      prev = same[pos - 1],
+      next = same[pos + 1];
+    var CH_L =
+      '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
+    var CH_R =
+      '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
+    function pagerLink(d, cls, label, icon) {
+      if (!d) return '<span class="pager-gap"></span>';
+      var inner =
+        '<span class="pager-text"><small>' +
+        Portal.t(label) +
+        "</small><strong>" +
+        Portal.esc(Portal.loc(d.title)) +
+        "</strong></span>";
+      return (
+        '<a class="pager-link ' + cls + '" rel="' + cls + '" href="document.html?id=' +
+        encodeURIComponent(d.id) + '">' +
+        (cls === "prev" ? icon + inner : inner + icon) +
+        "</a>"
+      );
+    }
+    var pager =
+      same.length > 1
+        ? '<nav class="doc-pager" aria-label="' +
+          Portal.esc(Portal.t("pager_label")) +
+          '">' +
+          pagerLink(prev, "prev", "pager_prev", CH_L) +
+          '<span class="pager-count">' +
+          Portal.esc(Portal.t("pager_pos", { n: pos + 1, total: same.length })) +
+          "</span>" +
+          pagerLink(next, "next", "pager_next", CH_R) +
+          "</nav>"
+        : "";
+
     var head =
       '<nav class="crumbs" aria-label="breadcrumb"><a href="' +
       doc.section +
       '.html">' +
       Portal.t("back_to", { section: Portal.t(secKey) }) +
       "</a></nav>" +
+      pager +
       '<div class="doc-head"><h1>' +
       Portal.esc(title) +
       "</h1>" +
@@ -168,6 +209,7 @@
         : "") +
       "</div></div>";
     function bindSwitch() {
+      watchTitle(title);
       area.querySelectorAll("[data-dl]").forEach(function (b) {
         b.addEventListener("click", function () {
           if (b.getAttribute("data-dl") !== lang)
@@ -226,9 +268,31 @@
     bindSwitch();
   }
 
+  // Small pill at the top of the window with the document name, shown once the real heading has scrolled out of view.
+  var pill = null,
+    watcher = null;
+  function watchTitle(text) {
+    if (!pill) {
+      pill = document.createElement("div");
+      pill.className = "sticky-title";
+      pill.setAttribute("aria-hidden", "true");
+      document.body.appendChild(pill);
+    }
+    pill.textContent = text;
+    if (watcher) watcher.disconnect();
+    var h1 = area.querySelector(".doc-head h1");
+    if (!h1 || !("IntersectionObserver" in window)) return;
+    watcher = new IntersectionObserver(function (entries) {
+      var e = entries[0];
+      pill.classList.toggle("show", !e.isIntersecting && e.boundingClientRect.bottom < 0);
+    });
+    watcher.observe(h1);
+  }
+
   Portal.onRender(render);
   Portal.loadDocs()
     .then(function (list) {
+      all = list;
       doc =
         list.filter(function (d) {
           return d.id === id;

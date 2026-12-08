@@ -46,9 +46,7 @@ async function writeAtomic(file, data) {
 async function backup() {
   if (!(await exists(CATALOG))) return;
   await fsp.mkdir(BACKUPS, { recursive: true });
-  await fsp.copyFile(CATALOG, path.join(BACKUPS, `documents-${stamp()}-${crypto.randomBytes(2).toString("hex")}.json`));
-  const all = (await fsp.readdir(BACKUPS)).sort();
-  for (const old of all.slice(0, Math.max(0, all.length - 50))) await fsp.rm(path.join(BACKUPS, old), { force: true });
+  await fsp.copyFile(CATALOG, path.join(BACKUPS, "documents-latest.json"));   // one rolling copy: the state before the most recent change
 }
 async function moveFile(from, to) {
   await fsp.mkdir(path.dirname(to), { recursive: true });
