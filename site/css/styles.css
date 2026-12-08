@@ -118,3 +118,11 @@ mark { background: var(--green); color: #1d2a2a; padding: 0 .15em; border-radius
   .viewer-wrap iframe { height: 70vh; }
 }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+/* Document language switch (independent from the page language) */
+.doc-lang { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; }
+.doc-lang-label { font-size: .9rem; color: var(--heading); margin-inline-end: .3rem; }
+.doc-lang-btn { font: inherit; font-size: .9rem; padding: .3rem .9rem; border: 1px solid var(--teal); border-radius: 999px; background: var(--white); color: var(--teal); cursor: pointer; }
+.doc-lang-btn[aria-pressed="true"] { background: var(--teal); color: var(--white); }
+.doc-lang-btn:focus-visible { outline: 3px solid var(--green); outline-offset: 2px; }
+.doc-lang-note { margin: 0; font-size: .9rem; color: var(--heading); }

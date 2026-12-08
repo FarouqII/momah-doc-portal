@@ -9,11 +9,15 @@ const STR = {
     comments: "Comments", comments_of: "Comments on “{t}”", back: "Back to the list",
     export: "Export CSV", export_all: "Export all comments (CSV)",
     none: "No comments on this document yet.", email: "Email", phone: "Phone", page: "Page {n}", section: "Section: {s}",
-    private_note: "Email and phone number are visible only here, to administrators. The public site shows only name, organization and the comment.",
+    private_note: "Email and phone number are visible only here, to administrators.",
     del: "Delete", confirm_del: "Delete the comment by {n}? A backup copy is kept on the server.",
-    public_on: "Public comments are ON", public_off: "Public comments are OFF",
-    hint_on: "Visitors can read and post comments on every document, and comments appear immediately.",
-    hint_off: "Comments are hidden and no new ones are accepted. Existing comments are kept.",
+    public_on: "Comment form is ON", public_off: "Comment form is OFF",
+    hint_on: "Visitors can send comments on every document. Only you can read them here.",
+    hint_off: "The comment form is hidden and no new comments are accepted. Existing comments are kept.",
+    show_on: "Comments are shown publicly", show_off: "Comments are private (admins only)",
+    show_hint_on: "Every visitor can read names, organizations and comments under each document. Email and phone stay private.",
+    show_hint_off: "Visitors cannot read any comments. This is the default.",
+    show_btn_on: "Make private", show_btn_off: "Show publicly",
     turn_off: "Turn off", turn_on: "Turn on", total: "{n} comment(s) in total.",
     purge: "Delete all comments",
     purge_confirm: "Delete ALL comments on ALL documents, including the contact details? A backup copy is kept on the server. Export them first if you need the records.",
@@ -24,11 +28,15 @@ const STR = {
     comments: "التعليقات", comments_of: "التعليقات على «{t}»", back: "العودة إلى القائمة",
     export: "تصدير CSV", export_all: "تصدير كل التعليقات (CSV)",
     none: "لا توجد تعليقات على هذه الوثيقة بعد.", email: "البريد الإلكتروني", phone: "الهاتف", page: "صفحة {n}", section: "القسم: {s}",
-    private_note: "البريد الإلكتروني ورقم الهاتف يظهران هنا فقط للمشرفين. يعرض الموقع العام الاسم والجهة والتعليق فقط.",
+    private_note: "البريد الإلكتروني ورقم الهاتف يظهران هنا فقط للمشرفين.",
     del: "حذف", confirm_del: "حذف تعليق {n}؟ تُحفظ نسخة احتياطية على الخادم.",
-    public_on: "التعليقات العامة مفعّلة", public_off: "التعليقات العامة متوقفة",
-    hint_on: "يمكن للزوار قراءة التعليقات وكتابتها على كل وثيقة، وتظهر التعليقات فورًا.",
-    hint_off: "التعليقات مخفية ولا تُقبل تعليقات جديدة. التعليقات الحالية محفوظة.",
+    public_on: "نموذج التعليقات مفعّل", public_off: "نموذج التعليقات متوقف",
+    hint_on: "يمكن للزوار إرسال تعليقات على كل وثيقة، ولا يقرؤها سواك هنا.",
+    hint_off: "نموذج التعليقات مخفي ولا تُقبل تعليقات جديدة. التعليقات الحالية محفوظة.",
+    show_on: "التعليقات معروضة للعموم", show_off: "التعليقات خاصة (للمشرفين فقط)",
+    show_hint_on: "يستطيع كل زائر قراءة الأسماء والجهات والتعليقات أسفل كل وثيقة. يبقى البريد والهاتف خاصَّين.",
+    show_hint_off: "لا يستطيع الزوار قراءة أي تعليق. هذا هو الوضع الافتراضي.",
+    show_btn_on: "جعلها خاصة", show_btn_off: "عرضها للعموم",
     turn_off: "إيقاف", turn_on: "تفعيل", total: "إجمالي التعليقات: {n}.",
     purge: "حذف كل التعليقات",
     purge_confirm: "حذف كل التعليقات على كل الوثائق بما فيها بيانات التواصل؟ تُحفظ نسخة احتياطية على الخادم. صدّرها أولًا إن كنت تحتاج السجلات.",
@@ -66,19 +74,27 @@ export function initComments(ctx) {
 
   // ---------- panel on the documents list ----------
   function mountTools(anchor, note) {
-    const on = summary.enabled;
+    const on = summary.enabled, pub = summary.showPublic === true;
     const box = document.createElement("div");
     box.className = "panel cm-tools";
     box.innerHTML = `<div><strong>${esc(t(on ? "public_on" : "public_off"))}</strong>
         <p class="hint">${esc(t(on ? "hint_on" : "hint_off"))} ${esc(t("total", { n: summary.total }))}</p>
+        ${on ? `<p style="margin-top:.6rem"><strong>${esc(t(pub ? "show_on" : "show_off"))}</strong></p>
+        <p class="hint">${esc(t(pub ? "show_hint_on" : "show_hint_off"))}</p>` : ""}
         ${note ? `<div class="notice ok" role="status">${esc(note)}</div>` : ""}</div>
       <div class="cm-tool-btns">
         <button class="btn btn-outline" id="cm-toggle">${esc(t(on ? "turn_off" : "turn_on"))}</button>
+        ${on ? `<button class="btn btn-outline" id="cm-public">${esc(t(pub ? "show_btn_on" : "show_btn_off"))}</button>` : ""}
         <a class="btn btn-outline" href="/api/admin/comments/export" download>${esc(t("export_all"))}</a>
         <button class="btn btn-danger" id="cm-purge"${summary.total ? "" : " disabled"}>${esc(t("purge"))}</button></div>`;
     if (anchor) anchor.replaceWith(box);
     box.querySelector("#cm-toggle").addEventListener("click", async () => {
       try { await api("POST", "/api/admin/comments/enabled", { enabled: !summary.enabled }); await loadSummary(); mountTools(box); }
+      catch { box.insertAdjacentHTML("afterbegin", `<div class="notice error" role="alert">${esc(t("failed"))}</div>`); }
+    });
+    const pb = box.querySelector("#cm-public");
+    if (pb) pb.addEventListener("click", async () => {
+      try { await api("POST", "/api/admin/comments/public", { public: !pub }); await loadSummary(); mountTools(box); }
       catch { box.insertAdjacentHTML("afterbegin", `<div class="notice error" role="alert">${esc(t("failed"))}</div>`); }
     });
     box.querySelector("#cm-purge").addEventListener("click", async () => {

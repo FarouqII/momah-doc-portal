@@ -9,6 +9,7 @@ const EXT = {
   pdf: [".pdf"],
   word: [".docx", ".doc"],
   excel: [".xlsx", ".xls"],
+  pdf_ar: [".pdf"], word_ar: [".docx", ".doc"],
   other: [
     ".dwg",
     ".dxf",

@@ -3,6 +3,8 @@
  *
  * Privacy design
  *  - Everything lives in server/data/comments.json, which is outside site/ and can never be downloaded directly.
+ *  - By default comments are PRIVATE: visitors can send them, only the admin can read them. The admin can switch
+ *    "show comments publicly" on. The server enforces this: while it is off the public route returns no comments at all.
  *  - The public routes build their answer from an allow-list (publicView). Email and phone are only
  *    ever returned by the admin routes, which require a signed-in admin.
  *  - IP addresses are used for rate limiting in memory only. They are never written to disk.
@@ -30,9 +32,9 @@ function withLock(fn) {
 async function load() {
   try {
     const s = JSON.parse(await fsp.readFile(FILE, "utf8"));
-    return { enabled: s.enabled !== false, comments: Array.isArray(s.comments) ? s.comments : [] };
+    return { enabled: s.enabled !== false, showPublic: s.showPublic === true, comments: Array.isArray(s.comments) ? s.comments : [] };
   } catch (e) {
-    if (e.code === "ENOENT") return { enabled: true, comments: [] };
+    if (e.code === "ENOENT") return { enabled: true, showPublic: false, comments: [] };
     throw e;
   }
 }
@@ -120,9 +122,10 @@ async function docExists(id) {
 async function publicList(docId) {
   if (!(await docExists(docId))) throw new AppError(404, "no_doc");
   const state = await load();
-  if (!state.enabled) return { body: { enabled: false, comments: [] } };
+  if (!state.enabled) return { body: { enabled: false, public: false, comments: [] } };
+  if (!state.showPublic) return { body: { enabled: true, public: false, comments: [] } };   // private mode: nothing is listed
   const list = state.comments.filter((c) => c.doc === docId).sort((a, b) => b.created.localeCompare(a.created)).slice(0, MAX.shown);
-  return { body: { enabled: true, comments: list.map(publicView) } };
+  return { body: { enabled: true, public: true, comments: list.map(publicView) } };
 }
 
 async function submit(ip, b) {
@@ -156,7 +159,7 @@ async function submit(ip, b) {
     state.comments.push(record);
     await save(state);
     note(posts, ip); allPosts.push(Date.now());
-    return { status: 201, body: { ok: true, comment: publicView(record) } };
+    return { status: 201, body: { ok: true, comment: state.showPublic ? publicView(record) : null } };
   });
 }
 
@@ -165,7 +168,7 @@ async function summary() {
   const state = await load();
   const counts = {};
   for (const c of state.comments) counts[c.doc] = (counts[c.doc] || 0) + 1;
-  return { body: { enabled: state.enabled, total: state.comments.length, counts } };
+  return { body: { enabled: state.enabled, showPublic: state.showPublic, total: state.comments.length, counts } };
 }
 
 async function adminList(docId) {
@@ -209,6 +212,14 @@ function setEnabled(on) {
     return { body: { ok: true, enabled: state.enabled } };
   });
 }
+function setPublic(on) {
+  return withLock(async () => {
+    const state = await load();
+    state.showPublic = Boolean(on);
+    await save(state);
+    return { body: { ok: true, showPublic: state.showPublic } };
+  });
+}
 function purge() {
   return withLock(async () => {
     const state = await load();
@@ -246,6 +257,7 @@ export async function handle({ route, method, query, ip, admin, readBody }) {
   if (route === "admin/comments/export" && method === "GET") return exportCsv(query.get("doc") || "");
   if (route === "admin/comments" && method === "GET") return adminList(query.get("doc") || "");
   if (route === "admin/comments/enabled" && method === "POST") return setEnabled((await readBody(1000)).enabled === true);
+  if (route === "admin/comments/public" && method === "POST") return setPublic((await readBody(1000)).public === true);
   if (route === "admin/comments/purge" && method === "POST") return purge();
   const m = route.match(/^admin\/comments\/([a-f0-9]{12})$/);
   if (m && method === "DELETE") return removeOne(m[1]);

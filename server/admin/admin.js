@@ -13,6 +13,9 @@ const STR = {
     section: "Section", manuals: "Manuals", drawings: "Drawings",
     files: "Files", files_hint: "Add the PDF (readers open it on the site) and any original files you have. At least one file is required.",
     pdf: "PDF file", word: "Word file", excel: "Excel file", other: "CAD / other file",
+    pdf_ar: "Arabic PDF", word_ar: "Arabic Word file",
+    ar_group: "Arabic version (optional)",
+    ar_hint: "Add the Arabic PDF, the Arabic Word file, or both. The files above are treated as the English version. Readers can switch the document language on the document page.",
     other_hint: "For drawings and originals: DWG, DXF, DWF, RVT, IFC, ZIP, PNG, JPG or TIFF. Readers can download it (it is not shown in the browser). Several files? Put them in one ZIP.",
     current: "Current file:", replace: "Choose a new file to replace it", remove: "Remove this file",
     title_en: "Title (English)", title_ar: "Title (Arabic)", title_hint: "Optional. If you leave both empty, the file name is used.",
@@ -42,6 +45,9 @@ const STR = {
     section: "القسم", manuals: "الأدلة", drawings: "المخططات",
     files: "الملفات", files_hint: "أضف ملف PDF (يقرأه الزوار عبر الموقع) وأي ملفات أصلية لديك. ملف واحد على الأقل مطلوب.",
     pdf: "ملف PDF", word: "ملف Word", excel: "ملف Excel", other: "ملف CAD / ملف آخر",
+    pdf_ar: "PDF عربي", word_ar: "ملف Word عربي",
+    ar_group: "النسخة العربية (اختياري)",
+    ar_hint: "أضف ملف PDF العربي أو ملف Word العربي أو كليهما. تُعتبر الملفات أعلاه النسخة الإنجليزية. يستطيع القراء تبديل لغة الوثيقة من صفحة الوثيقة.",
     other_hint: "للمخططات والملفات الأصلية: DWG أو DXF أو DWF أو RVT أو IFC أو ZIP أو PNG أو JPG أو TIFF. يمكن للقراء تنزيله (لا يُعرض في المتصفح). لديك عدة ملفات؟ ضعها في ملف ZIP واحد.",
     current: "الملف الحالي:", replace: "اختر ملفًا جديدًا لاستبداله", remove: "إزالة هذا الملف",
     title_en: "العنوان (بالإنجليزية)", title_ar: "العنوان (بالعربية)", title_hint: "اختياري. إذا تركت الحقلين فارغين يُستخدم اسم الملف.",
@@ -61,9 +67,9 @@ const STR = {
     e_generic: "حدث خطأ. يرجى المحاولة مرة أخرى."
   }
 };
-const KINDS = ["pdf", "word", "excel", "other"];
-const ACCEPT = { pdf: ".pdf,application/pdf", word: ".docx,.doc", excel: ".xlsx,.xls", other: ".dwg,.dxf,.dwf,.rvt,.ifc,.zip,.png,.jpg,.jpeg,.tif,.tiff" };
-const SLOTS = { manuals: ["pdf", "word", "excel"], drawings: ["pdf", "other"] };
+const KINDS = ["pdf", "word", "excel", "other", "pdf_ar", "word_ar"];
+const ACCEPT = { pdf: ".pdf,application/pdf", word: ".docx,.doc", excel: ".xlsx,.xls", other: ".dwg,.dxf,.dwf,.rvt,.ifc,.zip,.png,.jpg,.jpeg,.tif,.tiff", pdf_ar: ".pdf,application/pdf", word_ar: ".docx,.doc" };
+const SLOTS = { manuals: ["pdf", "word", "excel", "pdf_ar", "word_ar"], drawings: ["pdf", "other", "pdf_ar"] };   // upload slots shown per section
 
 let lang = (() => { try { const l = localStorage.getItem("portal-lang"); return l === "en" || l === "ar" ? l : "ar"; } catch { return "ar"; } })();
 let view = "login", docs = [];
@@ -134,7 +140,7 @@ function renderLogin(message) {
 }
 
 // ---------- list ----------
-const FORMAT = { pdf: "PDF", word: "Word", excel: "Excel" };
+const FORMAT = { pdf: "PDF", word: "Word", excel: "Excel", pdf_ar: "PDF-AR", word_ar: "Word-AR" };
 function formats(d) { return KINDS.filter((k) => d[k]).map((k) => FORMAT[k] || d[k].split(".").pop().toUpperCase()).join(" · "); }
 
 function renderList(message) {
@@ -185,16 +191,16 @@ async function extractPdf(file, onProgress) {
 function renderForm(doc) {
   view = "form"; chrome();
   const editing = Boolean(doc);
-  const st = { files: {}, remove: new Set(), pages: null, busy: false };
+  const st = { files: {}, remove: new Set(), pages: null, pagesAr: null, busy: false };
 
-  const fileRows = KINDS.map((k) => `<div class="filerow" data-kind="${k}">
+  const fileRows = KINDS.map((k) => `${k === "pdf_ar" ? `<div class="ar-group" data-kind="ar_group"><h3>${esc(t("ar_group"))}</h3><p class="hint">${esc(t("ar_hint"))}</p></div>` : ""}<div class="filerow" data-kind="${k}">
       <label for="f-${k}"><strong>${esc(t(k))}</strong></label>
       ${editing && doc[k] ? `<div class="current">${esc(t("current"))} <a href="/${esc(doc[k])}" target="_blank" rel="noopener">${esc(doc[k].split("/").pop())}</a>
         <label><input type="checkbox" data-remove="${k}"> ${esc(t("remove"))}</label></div>` : ""}
       <input id="f-${k}" type="file" accept="${ACCEPT[k]}" ${editing && doc[k] ? `aria-describedby="rep-${k}"` : ""}>
       ${editing && doc[k] ? `<p class="hint" id="rep-${k}">${esc(t("replace"))}</p>` : ""}
       ${k === "other" ? `<p class="hint">${esc(t("other_hint"))}</p>` : ""}
-      ${k === "pdf" ? `<div id="pdf-notes"></div>` : ""}</div>`).join("");
+      ${k === "pdf" || k === "pdf_ar" ? `<div id="${k}-notes"></div>` : ""}</div>`).join("");
 
   const v = doc || { section: "manuals", title: {}, description: {} };
   app.innerHTML = `<div class="bar"><h1>${esc(t(editing ? "form_edit" : "form_add"))}</h1><button class="btn btn-outline" id="back">${esc(t("back"))}</button></div>
@@ -232,19 +238,21 @@ function renderForm(doc) {
       const keep = SLOTS[sec].includes(k) || st.files[k] || (editing && doc[k] && !st.remove.has(k));
       app.querySelector(`[data-kind="${k}"]`).hidden = !keep;
     });
+    app.querySelector('[data-kind="ar_group"]').hidden = app.querySelector('[data-kind="pdf_ar"]').hidden && app.querySelector('[data-kind="word_ar"]').hidden;
   };
   app.querySelectorAll('input[name="section"]').forEach((r) => r.addEventListener("change", syncSlots));
   app.querySelectorAll("[data-remove]").forEach((c) => c.addEventListener("change", syncSlots));
   syncSlots();
 
-  $("f-pdf").addEventListener("change", async (e) => {
-    const file = e.target.files[0]; st.pages = null;
-    const notes = $("pdf-notes"); notes.innerHTML = "";
+  ["pdf", "pdf_ar"].forEach((kind) => $("f-" + kind).addEventListener("change", async (e) => {
+    const key = kind === "pdf" ? "pages" : "pagesAr";
+    const file = e.target.files[0]; st[key] = null;
+    const notes = $(kind + "-notes"); notes.innerHTML = "";
     if (!file) return;
     st.busy = true; $("save").disabled = true;
     try {
       const r = await extractPdf(file, (n, total) => { notes.innerHTML = `<div class="notice info">${esc(t("reading", { n, total }))}</div>`; });
-      st.pages = r.pages;
+      st[key] = r.pages;
       let html = `<div class="notice ok">${esc(t("pdf_ok", { pages: r.pages.length }))}</div>`;
       if (r.chars < 20 * r.pages.length) html += `<div class="notice warn">${esc(t("scanned"))}</div>`;
       if (!r.hasOutline) html += `<div class="notice warn">${esc(t("no_outline"))}</div>`;
@@ -254,7 +262,7 @@ function renderForm(doc) {
       notes.innerHTML = `<div class="notice warn">${esc(t("pdf_failed"))}</div>`;
     }
     st.busy = false; $("save").disabled = false;
-  });
+  }));
 
   $("doc-form").addEventListener("submit", async (e) => {
     e.preventDefault();
@@ -278,6 +286,7 @@ function renderForm(doc) {
         body.files[todo[i]] = (await api("PUT", `/api/upload?kind=${todo[i]}&name=${encodeURIComponent(f.name)}`, f, true)).token;
       }
       if (st.pages && st.files.pdf) body.pages = st.pages;
+      if (st.pagesAr && st.files.pdf_ar) body.pagesAr = st.pagesAr;
       msg("info", esc(t("saving")));
       const res = editing ? await api("PUT", "/api/documents/" + encodeURIComponent(doc.id), body) : await api("POST", "/api/documents", body);
       const link = `<a href="/document.html?id=${encodeURIComponent(res.entry.id)}" target="_blank" rel="noopener">${esc(t("open_site"))}</a>`;

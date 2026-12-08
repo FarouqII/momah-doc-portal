@@ -15,6 +15,10 @@
   var S = {
     en: {
       title: "Comments and feedback",
+      intro_private: "Ask a question or share feedback about this document. Your message is sent to the portal administrators only; it is not published on the site.",
+      privacy_private: "Your details are sent only to the portal administrators and are never shown on the site.",
+      thanks_private: "Thank you. Your message has been sent to the administrators.",
+      submit_private: "Send", sending: "Sending…",
       intro: "Ask a question or share feedback about this document. Comments are published straight away and can be read by everyone who opens this page.",
       required_note: "Fields marked * are required.",
       f_name: "Full name", f_org: "Organization", f_email: "Email address", f_phone: "Phone number",
@@ -38,6 +42,10 @@
     },
     ar: {
       title: "التعليقات والملاحظات",
+      intro_private: "اطرح سؤالًا أو شارك ملاحظاتك حول هذه الوثيقة. تصل رسالتك إلى مشرفي البوابة فقط ولا تُنشر في الموقع.",
+      privacy_private: "تصل بياناتك إلى مشرفي البوابة فقط ولا تظهر في الموقع أبدًا.",
+      thanks_private: "شكرًا لك. تم إرسال رسالتك إلى المشرفين.",
+      submit_private: "إرسال", sending: "جارٍ الإرسال…",
       intro: "اطرح سؤالًا أو شارك ملاحظاتك حول هذه الوثيقة. تُنشر التعليقات فورًا ويمكن لكل من يفتح هذه الصفحة قراءتها.",
       required_note: "الحقول المميزة بـ * مطلوبة.",
       f_name: "الاسم الكامل", f_org: "الجهة", f_email: "البريد الإلكتروني", f_phone: "رقم الهاتف",
@@ -80,7 +88,7 @@
   main.appendChild(section);
 
   var st = {
-    ready: false, comments: [], shown: 20,
+    ready: false, pub: false, comments: [], shown: 20,
     openedAt: Date.now(),                 // when the form first appeared (a form filled in under 3 s is treated as a bot)
     busy: false, values: {}, message: null // message: { type: "ok" | "error", text }
   };
@@ -136,8 +144,8 @@
     var shown = st.comments.slice(0, st.shown);
 
     section.innerHTML =
-      '<h2 id="comments-h">' + esc(t("title")) + ' <span class="cm-count">(' + st.comments.length + ")</span></h2>" +
-      '<p class="cm-intro">' + esc(t("intro")) + "</p>" +
+      '<h2 id="comments-h">' + esc(t("title")) + (st.pub ? ' <span class="cm-count">(' + st.comments.length + ")</span>" : "") + "</h2>" +
+      '<p class="cm-intro">' + esc(t(st.pub ? "intro" : "intro_private")) + "</p>" +
       '<form class="cm-form" id="cm-form" novalidate>' +
         '<p class="cm-hint">' + esc(t("required_note")) + "</p>" +
         '<div class="cm-grid">' +
@@ -153,12 +161,12 @@
           field("section", t("f_section"), { optional: true, attrs: ' maxlength="100"' }) +
         "</div>" +
         '<div class="cm-hp" aria-hidden="true"><label>Leave this field empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>' +
-        '<p class="cm-privacy">' + esc(t("privacy")) + (notice ? " " + esc(notice) : "") + "</p>" +
+        '<p class="cm-privacy">' + esc(t(st.pub ? "privacy" : "privacy_private")) + (notice ? " " + esc(notice) : "") + "</p>" +
         '<label class="cm-consent"><input type="checkbox" id="cm-consent" name="consent"' + (st.values.consent ? " checked" : "") + ' aria-required="true"> <span>' + esc(t("consent")) + " *</span></label>" +
         '<div id="cm-msg" class="cm-msg' + (st.message ? " " + st.message.type : "") + '" role="' + (st.message && st.message.type === "error" ? "alert" : "status") + '">' + (st.message ? esc(st.message.text) : "") + "</div>" +
-        '<button class="btn" type="submit" id="cm-submit"' + (st.busy ? " disabled" : "") + ">" + esc(t(st.busy ? "posting" : "submit")) + "</button>" +
+        '<button class="btn" type="submit" id="cm-submit"' + (st.busy ? " disabled" : "") + ">" + esc(t(st.pub ? (st.busy ? "posting" : "submit") : (st.busy ? "sending" : "submit_private"))) + "</button>" +
       "</form>" +
-      (shown.length
+      (!st.pub ? "" : shown.length
         ? '<ul class="cm-list" aria-label="' + esc(t("list_label")) + '">' + shown.map(commentHtml).join("") + "</ul>" +
           (st.comments.length > shown.length ? '<p><button type="button" class="btn btn-outline" id="cm-more">' + esc(t("show_more")) + "</button></p>" : "")
         : '<p class="cm-empty">' + esc(t("empty")) + "</p>");
@@ -235,7 +243,7 @@
     };
     remember();
     st.busy = true; setMessage("", "");
-    var btn = document.getElementById("cm-submit"); btn.disabled = true; btn.textContent = t("posting");
+    var btn = document.getElementById("cm-submit"); btn.disabled = true; btn.textContent = t(st.pub ? "posting" : "sending");
 
     fetch("api/comments", { method: "POST", headers: { "Content-Type": "application/json", "X-Admin": "1" }, body: JSON.stringify(body) })
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, json: j }; }); })
@@ -246,7 +254,7 @@
         // clear the comment fields in the form itself (render() re-reads the form); keep name/contact for a second comment, in memory only
         f.elements.comment.value = ""; f.elements.page.value = ""; f.elements.section.value = "";
         st.openedAt = Date.now();
-        st.message = { type: "ok", text: t("thanks") };
+        st.message = { type: "ok", text: t(st.pub ? "thanks" : "thanks_private") };
         render();
       })
       .catch(function () { st.busy = false; render(); fail("generic"); });
@@ -258,7 +266,8 @@
     .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
     .then(function (j) {
       if (!j || j.enabled !== true || !Array.isArray(j.comments)) return;   // comments switched off by the admin
-      st.comments = j.comments; st.ready = true; render();
+      st.pub = j.public === true;            // false (default): the form is shown, nothing is listed
+      st.comments = st.pub ? j.comments : []; st.ready = true; render();
     })
     .catch(function () { /* no portal service (static hosting) or unknown document: no comments section */ });
 })();

@@ -15,7 +15,7 @@
       var byId = {}; docs.forEach(function (d) { byId[d.id] = d; });
       index = (res[1].docs || []).filter(function (e) { return byId[e.id]; }).map(function (e) {
         return {
-          doc: byId[e.id],
+          doc: byId[e.id], lang: e.lang === "ar" ? "ar" : "en",   // an Arabic PDF is indexed separately from the English one
           pages: e.pages.map(function (text, i) { return { n: i + 1, text: text, loose: Portal.normalize(text) }; })
         };
       });
@@ -67,7 +67,7 @@
       });
       if (hits.length) {
         hits.sort(function (a, b) { return b.score - a.score || a.page.n - b.page.n; });
-        results.push({ doc: entry.doc, hits: hits, total: hits.reduce(function (s, h) { return s + h.score; }, 0) });
+        results.push({ doc: entry.doc, lang: entry.lang, hits: hits, total: hits.reduce(function (s, h) { return s + h.score; }, 0) });
       }
     });
     results.sort(function (a, b) { return b.total - a.total; });
@@ -84,8 +84,10 @@
     if (!r.results.length) { area.innerHTML = '<div class="state"><p>' + Portal.esc(Portal.t("search_none", { q: query })) + "</p></div>"; return; }
     var html = "<p>" + Portal.esc(Portal.t("search_summary", { n: r.results.length, q: query })) + '</p><ul class="results">';
     r.results.forEach(function (res) {
-      var base = "document.html?id=" + encodeURIComponent(res.doc.id);
-      html += '<li class="result"><h2><a href="' + base + "&q=" + encodeURIComponent(query) + '">' + Portal.esc(Portal.loc(res.doc.title)) + "</a></h2>";
+      var both = !!((res.doc.pdf || res.doc.word) && (res.doc.pdf_ar || res.doc.word_ar));
+      var base = "document.html?id=" + encodeURIComponent(res.doc.id) + (both ? "&dl=" + res.lang : "");   // open the version that matched
+      html += '<li class="result"><h2><a href="' + base + "&q=" + encodeURIComponent(query) + '">' + Portal.esc(Portal.loc(res.doc.title)) + "</a>" +
+        (both ? ' <span class="tag">' + Portal.esc(Portal.t(res.lang === "ar" ? "tag_ar" : "tag_en")) + "</span>" : "") + "</h2>";
       res.hits.slice(0, MAX_PAGES).forEach(function (h) {
         var href = base + "&page=" + h.page.n + "&q=" + encodeURIComponent(r.terms[0] || query);
         html += '<div class="hit"><a href="' + href + '">' + Portal.esc(Portal.t("search_page", { n: h.page.n })) + "</a><q>" + snippet(h.page, r.terms) + "</q></div>";

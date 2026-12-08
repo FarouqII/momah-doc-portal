@@ -43,3 +43,5 @@ table.docs td.row-actions { white-space: nowrap; }
 @media (max-width: 700px) { .cols { grid-template-columns: 1fr; } }
 
 [hidden] { display: none !important; }
+.ar-group { border-top: 2px solid var(--border); padding-top: .9rem; margin-top: .6rem; }
+.ar-group h3 { margin: 0 0 .2rem; font-size: 1rem; }

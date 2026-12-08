@@ -14,7 +14,11 @@ const INDEX = path.join(SITE, "data", "search-index.json");
 const BACKUPS = path.join(DATA, "backups");
 const TRASH = path.join(DATA, "trash");
 const SECTIONS = ["manuals", "drawings"];
-const KINDS = ["pdf", "word", "excel", "other"];
+const KINDS = ["pdf", "word", "excel", "other", "pdf_ar", "word_ar"];
+const EN_KINDS = ["pdf", "word", "excel", "other"];
+/** File name on disk: <id>.<ext>, or <id>.ar.<ext> for the Arabic version. */
+const fileRel = (section, id, kind, name) => `documents/${section}/${id}${kind.endsWith("_ar") ? ".ar" : ""}${path.extname(name).toLowerCase()}`;
+const firstOf = (o) => EN_KINDS.map((k) => o[k]).find(Boolean) || o.pdf_ar || o.word_ar;
 const MAX_TITLE = 200, MAX_DESC = 2000;
 
 // ---------- helpers ----------
@@ -82,10 +86,10 @@ function readMeta(input) {
 }
 
 // ---------- search index ----------
-async function setIndex(id, pages) {
+async function setIndex(id, pages, lang = "en") {
   const idx = await readJson(INDEX, { docs: [] });
-  idx.docs = (idx.docs || []).filter((d) => d.id !== id);
-  if (pages) idx.docs.push({ id, pages: pages.map((p) => String(p).slice(0, 200000)) });
+  idx.docs = (idx.docs || []).filter((d) => !(d.id === id && (d.lang || "en") === lang));
+  if (pages) idx.docs.push({ id, ...(lang === "ar" ? { lang: "ar" } : {}), pages: pages.map((p) => String(p).slice(0, 200000)) });
   idx.generated = new Date().toISOString();
   await writeAtomic(INDEX, JSON.stringify(idx));
 }
@@ -101,9 +105,10 @@ export function create(input) {
     if (!meta.description.en && !meta.description.ar) throw new AppError(400, "need_description");
     const up = {};
     for (const k of KINDS) if (input.files?.[k]) up[k] = uploads.take(input.files[k], k);
-    const first = up.pdf || up.word || up.excel || up.other;
+    const first = firstOf(up);
     if (!first) throw new AppError(400, "need_file");
     if (input.pages && !pagesOk(input.pages)) throw new AppError(400, "bad_pages");
+    if (input.pagesAr && !pagesOk(input.pagesAr)) throw new AppError(400, "bad_pages");
 
     const cat = await readJson(CATALOG, { documents: [] });
     const docs = cat.documents || [];
@@ -116,7 +121,7 @@ export function create(input) {
     try {
       for (const k of KINDS) {
         if (!up[k]) continue;
-        const rel = `documents/${meta.section}/${id}${path.extname(up[k].name).toLowerCase()}`;
+        const rel = fileRel(meta.section, id, k, up[k].name);
         await toTrash(rel); // never silently overwrite a stray file
         await moveFile(up[k].path, path.join(SITE, rel));
         placed.push(rel);
@@ -133,6 +138,7 @@ export function create(input) {
     for (const k of KINDS) if (input.files?.[k]) uploads.release(input.files[k]);
     let indexed = false;
     if (entry.pdf && input.pages) { await setIndex(id, input.pages); indexed = true; }
+    if (entry.pdf_ar && input.pagesAr) await setIndex(id, input.pagesAr, "ar");
     return { entry, indexed };
   });
 }
@@ -147,6 +153,7 @@ export function update(id, input) {
     const meta = readMeta({ ...input, section: input.section || cur.section });
     if (!meta.description.en && !meta.description.ar) throw new AppError(400, "need_description");
     if (input.pages && !pagesOk(input.pages)) throw new AppError(400, "bad_pages");
+    if (input.pagesAr && !pagesOk(input.pagesAr)) throw new AppError(400, "bad_pages");
 
     const next = { ...cur, section: meta.section, description: meta.description };
     const remove = new Set(Array.isArray(input.remove) ? input.remove.filter((k) => KINDS.includes(k)) : []);
@@ -154,7 +161,7 @@ export function update(id, input) {
     for (const k of KINDS) if (input.files?.[k]) up[k] = uploads.take(input.files[k], k);
     for (const k of KINDS) if (remove.has(k) && !up[k]) delete next[k];
     if (!KINDS.some((k) => next[k] || up[k])) throw new AppError(400, "need_file");
-    const nameSource = (up.pdf || up.word || up.excel || up.other)?.name || path.basename(next.pdf || next.word || next.excel || next.other);
+    const nameSource = firstOf(up)?.name || path.basename(firstOf(next));
     next.title = meta.title.en || meta.title.ar ? meta.title : titleFromName(nameSource);
 
     await backup();
@@ -176,7 +183,7 @@ export function update(id, input) {
     // 3) place new files
     for (const k of KINDS) {
       if (!up[k]) continue;
-      const rel = `documents/${meta.section}/${id}${path.extname(up[k].name).toLowerCase()}`;
+      const rel = fileRel(meta.section, id, k, up[k].name);
       await toTrash(rel);
       await moveFile(up[k].path, path.join(SITE, rel));
       next[k] = rel;
@@ -190,6 +197,8 @@ export function update(id, input) {
     if (!next.pdf) await setIndex(id, null);
     else if (up.pdf) { await setIndex(id, input.pages || null); indexed = !!input.pages; }
     else indexed = true; // PDF unchanged: keep the existing index entry
+    if (!next.pdf_ar) await setIndex(id, null, "ar");
+    else if (up.pdf_ar) await setIndex(id, input.pagesAr || null, "ar");
     return { entry: next, indexed };
   });
 }
@@ -203,7 +212,7 @@ export function remove(id) {
     await backup();
     await writeAtomic(CATALOG, JSON.stringify({ ...cat, documents: docs.filter((d) => d.id !== id) }, null, 2) + "\n");
     for (const k of KINDS) if (cur[k]) await toTrash(cur[k]);
-    await setIndex(id, null);
+    await setIndex(id, null); await setIndex(id, null, "ar");
     return { ok: true };
   });
 }

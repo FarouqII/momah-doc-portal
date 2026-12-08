@@ -2,6 +2,7 @@
  * Scans site/documents/ and adds an entry to site/data/documents.json for every file group
  * that is not listed yet. A PDF and a Word file with the same name are paired into one entry;
  * spreadsheets (.xlsx/.xls) become an "excel" download.
+ * An Arabic version is a file with ".ar" before the extension: "guide.pdf" + "guide.ar.pdf" (or guide.ar.docx) form one entry.
  *
  *   npm run catalog                 add new entries (existing entries are never changed)
  *   npm run catalog -- --prune      also remove entries whose files no longer exist
@@ -21,7 +22,7 @@ const prune = process.argv.includes("--prune");
 
 const TYPES = { ".pdf": "pdf", ".docx": "word", ".doc": "word", ".xlsx": "excel", ".xls": "excel" };
 for (const x of [".dwg", ".dxf", ".dwf", ".rvt", ".ifc", ".zip", ".png", ".jpg", ".jpeg", ".tif", ".tiff"]) TYPES[x] = "other";   // CAD and other downloads
-const FIELDS = ["pdf", "word", "excel", "other"];
+const FIELDS = ["pdf", "word", "excel", "other", "pdf_ar", "word_ar"];
 
 const exists = (p) => fs.access(p).then(() => true, () => false);
 const rel = (p) => path.relative(site, p).split(path.sep).join("/");
@@ -64,11 +65,12 @@ for (const file of (await walk(docsDir)).sort()) {
   const ext = path.extname(file).toLowerCase();
   if (!TYPES[ext]) { console.warn(`  ! ignored unsupported file: ${rel(file)}`); continue; }
   if (/[#?%]/.test(path.basename(file))) console.warn(`  ! rename this file (contains # ? or %): ${rel(file)}`);
-  const base = path.basename(file, path.extname(file));
+  let base = path.basename(file, path.extname(file));
+  let kind = TYPES[ext];
+  if (/\.ar$/i.test(base) && (kind === "pdf" || kind === "word")) { base = base.replace(/\.ar$/i, ""); kind += "_ar"; }   // Arabic version
   const key = path.dirname(file) + "/" + base.toLowerCase();
   if (!groups.has(key)) groups.set(key, { base, dir: path.dirname(file), files: {} });
   const g = groups.get(key);
-  const kind = TYPES[ext];
   if (g.files[kind]) console.warn(`  ! two ${kind} files named "${base}" - using ${rel(g.files[kind])}`);
   else g.files[kind] = file;
 }
