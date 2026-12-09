@@ -9,9 +9,10 @@
     "admin:password": "node server/server.mjs --set-password",
     "setup": "bash scripts/fetch-pdfjs.sh",
     "index": "node scripts/build-search-index.mjs",
+    "fonts": "bash scripts/fetch-fonts.sh",
+    "package": "node scripts/package.mjs",
     "serve": "python3 -m http.server 8080 --directory site",
-    "catalog": "node scripts/generate-catalog.mjs",
-    "fonts": "bash scripts/fetch-fonts.sh"
+    "catalog": "node scripts/generate-catalog.mjs"
   },
   "devDependencies": {
     "@ibm/plex-sans-arabic": "^1.1.0",

@@ -7,7 +7,5 @@ window.PORTAL_CONFIG = {
   defaultLang: "ar",
 
   // Optional logo images (put the files in site/assets/). Leave "" to show the text name only.
-  logo: "/assets/logo-en.webp",
-
-  commentsNotice: { en: "…", ar: "…" },
+  logo: "/assets/logo-en.webp"
 };
